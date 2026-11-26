@@ -56,6 +56,7 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
+- **2026-11-26 (Ajuste Navbar):** Se eliminó el texto redundante "NOVAPRINT CHILE" contiguo a la imagen del logotipo en el menú horizontal superior (`index.html`), dejando exclusivamente el isotipo/logotipo gráfico oficial que ya incorpora el nombre de la marca.
 - **2026-11-26 (Configuración de Git & GitHub):** 
   - Se eliminaron archivos heredados del proyecto anterior (`cv-web`), se desvinculó el remote previo y se inicializó un repositorio Git limpio en la rama `main`.
   - Se crearon los archivos [.gitignore](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/Landing%20Page%20Novaprint/.gitignore) y [README.md](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/Landing%20Page%20Novaprint/README.md) con la documentación técnica y pasos para activar GitHub Pages.
