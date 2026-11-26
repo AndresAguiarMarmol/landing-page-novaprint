@@ -44,6 +44,10 @@ Decisiones tomadas para la Landing Page NovaPrint:
   - Fondos: `#FFFFFF` y `#F8F9FA` para máxima limpieza y contraste.
 - **Tipografía Oficial:** Google Fonts (*Montserrat* para titulares de alto impacto e *Inter* para lectura clara y legible de párrafos y especificaciones).
 - **Logotipo Corporativo:** Almacenado localmente en `assets/img/logo-novaprint.jpg` y `Logotipo Novaprint.JPG`, integrado en la cabecera (Navbar fija) y pie de página (Footer) con soporte de fallback.
+- **Repositorio Git y GitHub:**
+  - Rama principal: `main`.
+  - Remote configurado: `https://github.com/AndresAguiarMarmol/landing-page-novaprint.git`.
+  - Desvinculado completamente del repositorio previo `cv-web` para evitar sobreescrituras accidentales.
 - **Lightbox / Visor Modal:** Implementado en JavaScript puro con navegación previa/siguiente, cierre por botón ✕, clic exterior y teclas de acceso rápido (Escape, Flechas).
 - **Acordeón FAQ Accesible:** Comportamiento toggle que calcula dinámicamente `maxHeight` para transiciones fluidas.
 - **Botón Flotante Fijo:** Botón de WhatsApp permanente en la esquina inferior derecha con animación pulsante y tooltip informativo.
@@ -52,8 +56,8 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
-- **2026-11-26:** Creación e implementación completa de la Landing Page para **NovaPrint SpA** (`index.html`) conforme a la especificación oficial:
-  - 11 secciones obligatorias: Navbar fija con menú hamburguesa móvil, Hero de alta conversión, Quiénes Somos / Misión / Visión, Catálogo de 6 productos clave con cotización directa, Precios referenciales y packs (destacando Poleras por Mayor a $10.000 CLP), Galería interactiva con filtros y visor Lightbox, Proceso de pedido en 4 pasos, Propuesta de valor, Preguntas frecuentes con acordeón interactivo, Cotizador rápido con generación automática de WhatsApp y Footer completo con botón flotante fijo.
-  - Integración del logotipo oficial `assets/img/logo-novaprint.jpg` y `Logotipo Novaprint.JPG`.
-  - Configuración de metadatos SEO y etiquetas Open Graph para previsualización al compartir por WhatsApp.
-  - Validación automatizada con script Node (`tests/validate_landing.js`) verificando 16 enlaces de WhatsApp, IDs y componentes clave.
+- **2026-11-26 (Configuración de Git & GitHub):** 
+  - Se eliminaron archivos heredados del proyecto anterior (`cv-web`), se desvinculó el remote previo y se inicializó un repositorio Git limpio en la rama `main`.
+  - Se crearon los archivos [.gitignore](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/Landing%20Page%20Novaprint/.gitignore) y [README.md](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/Landing%20Page%20Novaprint/README.md) con la documentación técnica y pasos para activar GitHub Pages.
+  - Se realizó el commit inicial `feat: inicializar proyecto landing page NovaPrint SpA` y se configuró el remote `origin` hacia `https://github.com/AndresAguiarMarmol/landing-page-novaprint.git`.
+- **2026-11-26 (Landing Page):** Creación e implementación completa de la Landing Page para **NovaPrint SpA** (`index.html`) conforme a la especificación oficial con 11 secciones, catálogo, galería, precios y cotizador directo a WhatsApp.
