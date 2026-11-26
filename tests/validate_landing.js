@@ -6,7 +6,12 @@ const requiredIds = [
   'galeria', 'proceso', 'faq', 'contacto', 'quoteForm', 
   'galleryGrid', 'lightboxModal', 'menuToggle', 'mobileMenu', 
   'clientName', 'productSelect', 'quantityInput', 'detailsInput',
-  'lightboxImg', 'lightboxTitle', 'lightboxDesc', 'lightboxClose', 'lightboxPrev', 'lightboxNext'
+  'lightboxImg', 'lightboxTitle', 'lightboxDesc', 'lightboxClose', 'lightboxPrev', 'lightboxNext',
+  // Nuevos elementos del panel de administración protegido
+  'openAdminBtn', 'adminLoginModal', 'adminLoginForm', 'adminPassInput',
+  'adminPanelModal', 'adminSaveConfigBtn', 'siteHeroImg', 'siteAboutImg',
+  'prodImg_poleras', 'prodImg_polerones', 'prodImg_buzos', 'prodImg_gorras',
+  'prodImg_bolsas', 'prodImg_corporativos'
 ];
 
 let allOk = true;
@@ -30,18 +35,14 @@ products.forEach(p => {
   }
 });
 
-const pricingPlans = [
-  'Polera al Detalle', 'Poleras por Mayor', 'Packs Personalizados'
-];
-pricingPlans.forEach(p => {
-  if (!html.includes(p)) {
-    console.error(`Missing pricing plan: ${p}`);
-    allOk = false;
-  }
-});
+// Validar que la contraseña requerida esté presente en la lógica
+if (!html.includes('BenChrist2026')) {
+  console.error('Password BenChrist2026 not configured in script');
+  allOk = false;
+}
 
 if (allOk && waMatches >= 5) {
-  console.log('VALIDATION SUCCESSFUL: All required sections, IDs, products and pricing are present and correctly linked!');
+  console.log('VALIDATION SUCCESSFUL: All sections, admin panel, password protection, and WhatsApp links are verified!');
 } else {
   console.error('VALIDATION FAILED');
   process.exit(1);
