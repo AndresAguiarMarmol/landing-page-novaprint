@@ -2049,7 +2049,7 @@
         </div>
 
         <div class="hero-image-wrapper">
-          <img id="siteHeroImg" src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=1000&q=80" alt="Prendas y poleras estampadas de alta calidad en NovaPrint" class="hero-img">
+          <img id="siteHeroImg" src="assets/img/polera-blanca-capibara.jpeg" alt="Prendas y poleras estampadas de alta calidad en NovaPrint" class="hero-img">
           <div class="hero-badge-float">
             <div class="hero-badge-title">Calidad DTF Profesional</div>
             <div class="hero-badge-desc">Tacto ultra suave y resistente a más de 50 lavados</div>
@@ -2142,7 +2142,7 @@
         <article class="product-card">
           <div class="product-img-wrap">
             <span class="product-pill">Básico & Premium</span>
-            <img id="prodImg_poleras" src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=700&q=80" alt="Poleras personalizadas estampadas" class="product-img" loading="lazy">
+            <img id="prodImg_poleras" src="assets/img/polera-blanca-capibara.jpeg" alt="Poleras personalizadas estampadas" class="product-img" loading="lazy">
           </div>
           <div class="product-body">
             <h3 class="product-title">Poleras Personalizadas</h3>
@@ -2248,7 +2248,7 @@
         <article class="product-card">
           <div class="product-img-wrap">
             <span class="product-pill">Empresas & Eventos</span>
-            <img id="prodImg_corporativos" src="https://images.unsplash.com/photo-1556742049-0a67e557224f?auto=format&fit=crop&w=700&q=80" alt="Pedidos corporativos y uniformes estampados" class="product-img" loading="lazy">
+            <img id="prodImg_corporativos" src="assets/img/polera-kinder-2026.jpeg" alt="Pedidos corporativos y uniformes estampados" class="product-img" loading="lazy">
           </div>
           <div class="product-body">
             <h3 class="product-title">Pedidos Corporativos</h3>
@@ -2845,6 +2845,17 @@
      * CONFIGURACIÓN BASE Y FOTOS POR DEFECTO DE NOVAPRINT
      */
     const DEFAULT_CONFIG = {
+      version: 2,
+      hero: "assets/img/polera-blanca-capibara.jpeg",
+      about: "assets/img/promo-navidad-dtf.jpeg",
+      products: {
+        poleras: "assets/img/polera-blanca-capibara.jpeg",
+        polerones: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80",
+        buzos: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=700&q=80",
+        gorras: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80",
+        bolsas: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=80",
+        corporativos: "assets/img/polera-kinder-2026.jpeg"
+      },
       texts: {
         // Hero
         heroTitle: "Tu diseño, tu estilo: <span class=\"highlight\">estampado textil</span> de alta fidelidad",
@@ -2873,90 +2884,152 @@
         contactLocation: "Santiago de Chile (Retiro y Envíos a todo el país)",
         contactSchedule: "Lunes a Viernes: 09:00 - 18:30 hrs<br>Sábados: 10:00 - 14:00 hrs"
       },
-      hero: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=1000&q=80",
-      about: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80",
-      products: {
-        poleras: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=700&q=80",
-        polerones: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80",
-        buzos: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=700&q=80",
-        gorras: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80",
-        bolsas: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=80",
-        corporativos: "https://images.unsplash.com/photo-1556742049-0a67e557224f?auto=format&fit=crop&w=700&q=80"
-      },
       gallery: [
         {
-          id: 1,
-          title: "Polera Estampada Minimal Graphic",
-          category: "poleras",
-          categoryLabel: "Poleras",
-          description: "Estampado DTF textil de alta definición en polera 100% algodón negro",
-          image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80"
+                "id": 1,
+                "title": "Polera 'Don't Worry, Be Capy'",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Estampado DTF textil full color de capibara sobre algodón peinado blanco",
+                "image": "assets/img/polera-blanca-capibara.jpeg"
         },
         {
-          id: 2,
-          title: "Polerón Canguro Universitario Generación",
-          category: "polerones",
-          categoryLabel: "Polerones",
-          description: "DTF textil elástico en polerón de franela con capucha para curso escolar",
-          image: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=900&q=80"
+                "id": 2,
+                "title": "Polera Graduación Escolar Kinder 2026",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Diseño conmemorativo con nómina de alumnos y gatitos graduados en DTF de alta resolución",
+                "image": "assets/img/polera-kinder-2026.jpeg"
         },
         {
-          id: 3,
-          title: "Polera Corporativa Startup Tech",
-          category: "poleras",
-          categoryLabel: "Poleras",
-          description: "Estampado DTF textil full color y detalles en vinil en polera",
-          image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=900&q=80"
+                "id": 3,
+                "title": "Pack Navideño Familiar Galletas Blancas",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Conjunto familiar temático para bebés, niños y papás con nombres personalizados",
+                "image": "assets/img/pack-familiar-navidad-blanco.jpeg"
         },
         {
-          id: 4,
-          title: "Jogger Deportivo Club Running",
-          category: "buzos",
-          categoryLabel: "Buzos",
-          description: "Estampado reflectante y DTF termofijado en pierna y muslo",
-          image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=900&q=80"
+                "id": 4,
+                "title": "Poleras Verdes Navideñas Familiares",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Estampado textil navideño de edición especial para festividades y reuniones",
+                "image": "assets/img/poleras-verdes-navidenas.jpeg"
         },
         {
-          id: 5,
-          title: "Gorra Trucker Malla Evento Outdoor",
-          category: "gorras",
-          categoryLabel: "Gorras",
-          description: "Vinilo termotransferible y DTF sobre panel frontal",
-          image: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=80"
+                "id": 5,
+                "title": "Polera Veneka 58 en Vinilo Textil",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Vinilo textil termofijado de corte fino con bandera y dorsal deportivo de alta durabilidad",
+                "image": "assets/img/polera-veneka-58-vinilo.jpeg"
         },
         {
-          id: 6,
-          title: "Polerón Cuello Redondo Streetwear",
-          category: "polerones",
-          categoryLabel: "Polerones",
-          description: "Estampado DTF con colores fluorescentes y tacto ultra suave",
-          image: "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=900&q=80"
+                "id": 6,
+                "title": "Polera Infantil Tigrito en Reposo",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Ilustración infantil en DTF suave al tacto y elástica sobre polera blanca",
+                "image": "assets/img/polera-blanca-tigrito.jpeg"
         },
         {
-          id: 7,
-          title: "Polera Ilustración de Autor",
-          category: "poleras",
-          categoryLabel: "Poleras",
-          description: "Impresión de arte con degradados complejos y sombras nítidas",
-          image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80"
+                "id": 7,
+                "title": "Polera Amarilla Mono Curioso",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Estampado DTF con colores radiantes sobre tela amarilla de algodón",
+                "image": "assets/img/polera-amarilla-mono.jpeg"
         },
         {
-          id: 8,
-          title: "Jockey Snapback Urbano Personalizado",
-          category: "gorras",
-          categoryLabel: "Gorras",
-          description: "Termotransferencia DTF de alta precisión en corona rígida",
-          image: "https://images.unsplash.com/photo-1534215754734-18e55d13e346?auto=format&fit=crop&w=900&q=80"
+                "id": 8,
+                "title": "Polera Roja Elefante Safari",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Colores vivos sobre tela roja con fijación térmica que no se cuartea",
+                "image": "assets/img/polera-roja-elefante.jpeg"
         },
         {
-          id: 9,
-          title: "Conjunto Buzo Deportivo Entrenamiento",
-          category: "buzos",
-          categoryLabel: "Buzos",
-          description: "Personalización completa de número, escudo y patrocinadores",
-          image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=80"
+                "id": 9,
+                "title": "Polera Naranja Tucán Tropical",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Degradados suaves y contraste perfecto sobre polera naranja",
+                "image": "assets/img/polera-naranja-tucan.jpeg"
+        },
+        {
+                "id": 10,
+                "title": "Polera Verde Tigre Salvaje",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Diseño de felino con impresión digital de máxima elasticidad",
+                "image": "assets/img/polera-verde-tigre.jpeg"
+        },
+        {
+                "id": 11,
+                "title": "Polera Amarilla Tigre Feliz",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Colores vibrantes y acabado ultra suave para niños y jóvenes",
+                "image": "assets/img/polera-amarilla-tigre.jpeg"
+        },
+        {
+                "id": 12,
+                "title": "Polera Roja Gorila Poderoso",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Arte vectorial de alta densidad y colores sólidos sin fisuras",
+                "image": "assets/img/polera-roja-gorilla.jpeg"
+        },
+        {
+                "id": 13,
+                "title": "Polera Amarilla Sol Radiante",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Diseño alegre en tela de algodón premium para verano",
+                "image": "assets/img/polera-amarilla-sol.jpeg"
+        },
+        {
+                "id": 14,
+                "title": "Polera Naranja Oso Hormiguero",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Detalles finos y líneas nítidas impresas con tecnología DTF ecológica",
+                "image": "assets/img/polera-naranja-oso-hormiguero.jpeg"
+        },
+        {
+                "id": 15,
+                "title": "Polera Oversize Gatita Flo Gris",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Estampado en pecho/bolsillo sobre polera oversize gris perla",
+                "image": "assets/img/polera-oversize-flo.jpeg"
+        },
+        {
+                "id": 16,
+                "title": "Pack Familiar Navideño Galletas Negras",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Contraste premium sobre tela negra con blanco y rojo brillante para toda la familia",
+                "image": "assets/img/pack-familiar-navidad-negro.jpeg"
+        },
+        {
+                "id": 17,
+                "title": "Polera Escolar Gatitos Graduación",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Recuerdos escolares de fin de año con ilustración de gatitos y nómina de curso",
+                "image": "assets/img/polera-kinder-gatitos.jpeg"
+        },
+        {
+                "id": 18,
+                "title": "Promo DTF Navideño 2x",
+                "category": "poleras",
+                "categoryLabel": "Poleras",
+                "description": "Afiche oficial de promoción navideña NovaPrint en técnica DTF",
+                "image": "assets/img/promo-navidad-dtf.jpeg"
         }
-      ]
+]
     };
 
     const ADMIN_PASSWORD = "BenChrist2026";
@@ -2968,13 +3041,18 @@
         const saved = localStorage.getItem('novaprint_site_config');
         if (saved) {
           const parsed = JSON.parse(saved);
-          return {
-            hero: parsed.hero || DEFAULT_CONFIG.hero,
-            about: parsed.about || DEFAULT_CONFIG.about,
-            products: { ...DEFAULT_CONFIG.products, ...(parsed.products || {}) },
-            gallery: Array.isArray(parsed.gallery) && parsed.gallery.length > 0 ? parsed.gallery : DEFAULT_CONFIG.gallery,
-            texts: { ...DEFAULT_CONFIG.texts, ...(parsed.texts || {}) }
-          };
+          // Si el guardado anterior contiene fotos genéricas de unsplash en la galería, actualizar a las fotos reales
+          const hasUnsplash = parsed.gallery && parsed.gallery.some(item => item.image && item.image.includes('unsplash'));
+          if (parsed.version === 2 && !hasUnsplash) {
+            return {
+              version: 2,
+              hero: parsed.hero || DEFAULT_CONFIG.hero,
+              about: parsed.about || DEFAULT_CONFIG.about,
+              products: { ...DEFAULT_CONFIG.products, ...(parsed.products || {}) },
+              gallery: Array.isArray(parsed.gallery) && parsed.gallery.length > 0 ? parsed.gallery : DEFAULT_CONFIG.gallery,
+              texts: { ...DEFAULT_CONFIG.texts, ...(parsed.texts || {}) }
+            };
+          }
         }
       } catch (err) {
         console.warn('Error cargando configuración local:', err);

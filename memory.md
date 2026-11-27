@@ -62,6 +62,11 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
+- **2026-11-27 (Integración de Fotos Reales y Despliegue en GitHub):**
+  - Se organizaron y normalizaron las 32 fotos reales aportadas por el usuario en `assets/img/` a nombres web-safe compatibles con Safari/iOS y GitHub Pages.
+  - Se configuró la foto real de portada Hero (`assets/img/polera-blanca-capibara.jpeg`), productos (`polera-kinder-2026.jpeg`) y se estructuró la galería con 18 trabajos reales de NovaPrint (poleras infantiles de animales, graduación kinder, packs navideños familiares, polera vinil Veneka 58, etc.).
+  - Se actualizó `DEFAULT_CONFIG` y el HTML estático en `index.html` para que cualquier dispositivo (iPhone, Android, PC) cargue inmediatamente las fotos reales sin depender de `localStorage`.
+  - Se subió todo el lote de imágenes y código a la rama `main` de GitHub.
 - **2026-11-27 (Sincronización con GitHub):** Se enviaron exitosamente todos los commits locales acumulados a la rama remota `main` en GitHub (`https://github.com/AndresAguiarMarmol/landing-page-novaprint.git`), dejando el repositorio remoto completamente actualizado y al día.
 - **2026-11-27 (Transición técnica a DTF y Vinilo Textil):**
   - Se eliminó totalmente la sublimación de la landing page, adoptando como técnicas exclusivas oficiales el **Estampado DTF Textil** y el **Vinilo Textil** (termofijado, reflectante, deportivo y de corte).
