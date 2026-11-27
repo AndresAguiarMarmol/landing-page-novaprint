@@ -7,12 +7,15 @@ Registro de todo lo que debe preservarse entre sesiones de trabajo: arquitectura
 
 ## 1. Estructura de datos y persistencia
 
-### A. Persistencia y Configuración Dinámica de Fotos
-- **Clave `localStorage` (`novaprint_site_config`):** Guarda la configuración de fotografías personalizada por el usuario administrador (hero, about, los 6 productos y el arreglo de la galería de trabajos). Si no existe, se cargan automáticamente los valores por defecto de `DEFAULT_CONFIG`.
-- **Clave `sessionStorage` (`novaprint_admin_auth`):** Almacena el estado de autenticación de la sesión del administrador (`"true"` tras ingresar la clave correcta).
+### A. Persistencia y Configuración Dinámica de Fotos y Textos
+- **Clave `localStorage` (`novaprint_site_config`):** Guarda la configuración integral personalizada por el usuario administrador:
+  - `hero`, `about`: Fotografías principales.
+  - `products`: Objeto con las 6 fotografías del catálogo (poleras, polerones, buzos, gorras, bolsas, corporativos).
+  - `gallery`: Arreglo de trabajos del portafolio con su título, categoría, descripción y foto.
+  - `texts`: Objeto con todos los textos editables: Misión, Visión, Historia párrafos 1 y 2, Título de Quiénes Somos, Titular y subtítulo del Hero, Badges de confianza, Precios y descripciones de los 3 planes, Teléfono, Ubicación y Horarios de atención.
+- **Clave `sessionStorage` (`novaprint_admin_auth`):** Almacena el estado de autenticación de la sesión del administrador (`"true"` tras ingresar la clave `BenChrist2026`).
 - **Canal Principal de Conversión:** WhatsApp directo a `+56 9 7495 9200` (`https://wa.me/56974959200`).
 - **Cotizador Rápido:** Formulario dinámico que captura Nombre, Tipo de prenda o pack, Cantidad estimada y Detalles, generando un mensaje estructurado con codificación URI para WhatsApp.
-- **Botones de Catálogo y Packs:** Enlaces preconfigurados con parámetros `text` específicos para cada producto (Poleras, Polerones, Buzos, Gorras, Bolsas, Corporativo, Planes por mayor y al detalle).
 
 ### B. Fuente de Datos de la Galería (`GALLERY_DATA`)
 La galería interactiva de fotos se alimenta del arreglo JavaScript estructurado ubicado en `activeSiteConfig.gallery` (o `DEFAULT_CONFIG.gallery` por defecto):
@@ -26,7 +29,6 @@ La galería interactiva de fotos se alimenta del arreglo JavaScript estructurado
   image: "url_o_ruta_local_o_dataURL"
 }
 ```
-Esto permite al usuario o desarrollador agregar, editar o reemplazar fotos reales tanto desde el código fuente como desde el Panel de Configuración protegido.
 
 ---
 
@@ -37,8 +39,9 @@ Decisiones tomadas para la Landing Page NovaPrint:
 - **Panel de Administración Protegido por Contraseña:**
   - **Contraseña:** `BenChrist2026`.
   - **Acceso:** Mediante botón discreto en el footer (`🔒 Configuración`) o atajo de teclado global `Ctrl + Shift + A` (o `Alt + A`).
-  - **Capacidades:** Permite cambiar fotos del Hero, Quiénes Somos, los 6 productos del catálogo, y gestionar de forma completa la Galería (añadir, editar, eliminar ítems). Admite tanto rutas locales (`assets/img/...`), URLs remotas, o subida directa de archivos convertidos a base64 Data URL vía `FileReader`.
-  - **Respaldos y Portabilidad:** Incluye funciones para descargar la configuración en archivo `.json`, cargar respaldos, copiar el JSON al portapapeles y restablecer fotos de fábrica.
+  - **Pestaña "📝 Textos & Contenidos":** Permite editar a voluntad Misión, Visión, Quiénes Somos (título y 2 párrafos de historia), Titular y Subtítulo del Hero, Badges de confianza, Precios de los 3 planes (Monto y descripciones) y Datos de Contacto (Teléfono WhatsApp, Ubicación y Horarios).
+  - **Pestañas de Fotos y Galería:** Permite cambiar fotos del Hero, Quiénes Somos, los 6 productos del catálogo, y gestionar de forma completa la Galería (añadir, editar, eliminar ítems). Admite rutas locales (`assets/img/...`), URLs remotas, o subida directa de archivos convertidos a base64 Data URL vía `FileReader`.
+  - **Respaldos y Portabilidad:** Incluye funciones para descargar la configuración completa (fotos + textos) en archivo `.json`, cargar respaldos, copiar el JSON al portapapeles y restablecer fotos y textos de fábrica.
 - **Archivo Único Autocontenido (`index.html`):** Desarrollado en un solo archivo con HTML5 semántico, CSS3 puro en `<style>` y JavaScript Vanilla en `<script>`, sin dependencias complejas ni backend. Es 100% compatible con apertura directa por doble clic (`file://`) y publicación inmediata en GitHub Pages o cualquier hosting estático.
 - **Identidad Visual y Paleta Oficial:**
   - Primario (Textos y títulos): `#26243B` (Azul marino oscuro).
@@ -59,13 +62,12 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
-- **2026-11-26 (Panel de Configuración Protegido):**
-  - Implementación del sistema de administración y configuración de fotos protegido por contraseña (`BenChrist2026`).
-  - Modal de autenticación con bloqueo de acceso y gestión de sesión en `sessionStorage`.
-  - Panel de administración con 4 pestañas: Portada & Quiénes Somos, Catálogo de 6 productos, Gestor CRUD de Galería y Pestaña de Respaldos (Exportar/Importar JSON y restablecer por defecto).
-  - Soporte de subida directa de archivos locales mediante `FileReader` a base64, rutas relativas y URLs remotas.
-  - Persistencia en `localStorage` (`novaprint_site_config`) y aplicación inmediata en el DOM con notificaciones Toast.
-  - Acceso desde botón en el footer y atajo de teclado `Ctrl + Shift + A`.
-- **2026-11-26 (Ajuste Navbar):** Se eliminó el texto redundante "NOVAPRINT CHILE" contiguo a la imagen del logotipo en el menú horizontal superior (`index.html`), dejando exclusivamente el isotipo/logotipo gráfico oficial.
+- **2026-11-26 (Gestión Dinámica de Textos en Panel Admin):**
+  - Se incorporó la pestaña **"📝 Textos & Contenidos"** dentro del panel protegido (`BenChrist2026`).
+  - Ahora se pueden editar a voluntad: Misión, Visión, historia de Quiénes Somos (título y párrafos 1 y 2), titular y subtítulo del Hero, badges de confianza, precios referenciales y datos de contacto/horarios.
+  - Se asignaron IDs semánticos en el DOM (`textMision`, `textVision`, `textAboutTitle`, etc.) para renderizado dinámico en vivo.
+  - Persistencia de textos integrada en `localStorage` (`novaprint_site_config.texts`) y sincronizada con la exportación/importación JSON.
+- **2026-11-26 (Panel de Configuración Protegido):** Implementación del sistema de administración y configuración de fotos protegido por contraseña (`BenChrist2026`) con pestañas para portada, catálogo y galería.
+- **2026-11-26 (Ajuste Navbar):** Se eliminó el texto redundante "NOVAPRINT CHILE" contiguo a la imagen del logotipo en el menú horizontal superior.
 - **2026-11-26 (Configuración de Git & GitHub):** Inicialización de repositorio limpio para NovaPrint SpA, creación de README.md, .gitignore y remote hacia `landing-page-novaprint.git`.
 - **2026-11-26 (Landing Page):** Creación e implementación completa de la Landing Page para **NovaPrint SpA** (`index.html`) conforme a la especificación oficial con 11 secciones, catálogo, galería, precios y cotizador directo a WhatsApp.

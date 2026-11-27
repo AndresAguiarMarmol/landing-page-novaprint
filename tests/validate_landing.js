@@ -7,11 +7,19 @@ const requiredIds = [
   'galleryGrid', 'lightboxModal', 'menuToggle', 'mobileMenu', 
   'clientName', 'productSelect', 'quantityInput', 'detailsInput',
   'lightboxImg', 'lightboxTitle', 'lightboxDesc', 'lightboxClose', 'lightboxPrev', 'lightboxNext',
-  // Nuevos elementos del panel de administración protegido
+  // Panel de administración protegido
   'openAdminBtn', 'adminLoginModal', 'adminLoginForm', 'adminPassInput',
   'adminPanelModal', 'adminSaveConfigBtn', 'siteHeroImg', 'siteAboutImg',
   'prodImg_poleras', 'prodImg_polerones', 'prodImg_buzos', 'prodImg_gorras',
-  'prodImg_bolsas', 'prodImg_corporativos'
+  'prodImg_bolsas', 'prodImg_corporativos',
+  // Campos de textos dinámicos
+  'textHeroTitle', 'textHeroSubtitle', 'textHeroBadge1', 'textHeroBadge2', 'textHeroBadge3',
+  'textAboutTitle', 'textAboutStory1', 'textAboutStory2', 'textMision', 'textVision',
+  'textPriceDetailAmount', 'textPriceDetailDesc', 'textPriceWholesaleAmount', 'textPriceWholesaleDesc',
+  'textPricePackAmount', 'textPricePackDesc', 'textContactPhone', 'textContactLocation', 'textContactSchedule',
+  // Inputs del panel de textos
+  'adminText_aboutTitle', 'adminText_aboutStory1', 'adminText_aboutStory2',
+  'adminText_mision', 'adminText_vision', 'adminText_heroTitle', 'adminText_heroSubtitle'
 ];
 
 let allOk = true;
@@ -42,7 +50,7 @@ if (!html.includes('BenChrist2026')) {
 }
 
 if (allOk && waMatches >= 5) {
-  console.log('VALIDATION SUCCESSFUL: All sections, admin panel, password protection, and WhatsApp links are verified!');
+  console.log('VALIDATION SUCCESSFUL: All sections, text configuration IDs, admin panel, password protection, and WhatsApp links are verified!');
 } else {
   console.error('VALIDATION FAILED');
   process.exit(1);
