@@ -16,7 +16,7 @@ Guía para agentes de IA que trabajen en este proyecto.
 ---
 
 ## Descripción del proyecto
-Landing page comercial de alta conversión para **NovaPrint SpA** (Santiago, Chile), empresa de personalización textil, estampados DTF y sublimación para empresas, eventos, colegios y público particular.
+Landing page comercial de alta conversión para **NovaPrint SpA** (Santiago, Chile), empresa de personalización textil, estampados DTF y vinilo textil para empresas, eventos, colegios y público particular.
 
 ---
 

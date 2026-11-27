@@ -49,8 +49,21 @@ if (!html.includes('BenChrist2026')) {
   allOk = false;
 }
 
+// Validar que Sublimación haya sido completamente eliminada
+const sublimaCount = (html.match(/sublima/gi) || []).length;
+if (sublimaCount > 0) {
+  console.error(`Found ${sublimaCount} occurrences of 'sublimación'. It should be 0.`);
+  allOk = false;
+}
+
+// Validar que Vinilo / Vinil esté presente
+if (!html.includes('Vinil') && !html.includes('Vinilo')) {
+  console.error('Vinilo Textil not found in index.html');
+  allOk = false;
+}
+
 if (allOk && waMatches >= 5) {
-  console.log('VALIDATION SUCCESSFUL: All sections, text configuration IDs, admin panel, password protection, and WhatsApp links are verified!');
+  console.log('VALIDATION SUCCESSFUL: Sublimation removed (0 occurrences), DTF and Vinyl confirmed, and all elements verified!');
 } else {
   console.error('VALIDATION FAILED');
   process.exit(1);

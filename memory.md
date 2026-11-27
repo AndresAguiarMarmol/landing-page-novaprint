@@ -62,6 +62,14 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
+- **2026-11-27 (Transición técnica a DTF y Vinilo Textil):**
+  - Se eliminó totalmente la sublimación de la landing page, adoptando como técnicas exclusivas oficiales el **Estampado DTF Textil** y el **Vinilo Textil** (termofijado, reflectante, deportivo y de corte).
+  - Se actualizaron metadatos SEO (`title`, `description`, `keywords`, Open Graph y Twitter Cards).
+  - Se actualizaron los textos de Hero, Quiénes Somos, Misión, Visión, etiquetas de técnicas en el Catálogo de Productos, tarjetas de Precios, Proceso de Pedido (Paso 3) y Footer.
+  - Se adaptó la Pregunta Frecuente 3 (FAQ) para explicar las diferencias y ventajas entre DTF y Vinilo Textil.
+  - Se actualizaron los valores por defecto en `DEFAULT_CONFIG` (`texts` y `gallery`) en el script de `index.html`.
+  - Se actualizó el validador automatizado `tests/validate_landing.js` verificando 0 ocurrencias de sublimación.
+- **2026-11-26 (Eliminación de texto Navbar):** Se eliminó el atributo/texto residual `aria-label="NovaPrint Chile - Inicio"` del contenedor del logotipo (`logo-container`) en la barra del menú horizontal superior en [index.html](file:///d:/Carpetas/Desarrollos/Desarrollos%20WEB/Landing%20Page%20Novaprint/index.html#L1942).
 - **2026-11-26 (Gestión Dinámica de Textos en Panel Admin):**
   - Se incorporó la pestaña **"📝 Textos & Contenidos"** dentro del panel protegido (`BenChrist2026`).
   - Ahora se pueden editar a voluntad: Misión, Visión, historia de Quiénes Somos (título y párrafos 1 y 2), titular y subtítulo del Hero, badges de confianza, precios referenciales y datos de contacto/horarios.

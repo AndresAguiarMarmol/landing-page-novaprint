@@ -1,6 +1,6 @@
 # NovaPrint Chile — Landing Page Oficial
 
-Landing page moderna, rápida y 100% responsiva (Mobile-First) para **NovaPrint SpA**, empresa en Santiago de Chile especializada en sublimación, estampado DTF y personalización textil de alta fidelidad.
+Landing page moderna, rápida y 100% responsiva (Mobile-First) para **NovaPrint SpA**, empresa en Santiago de Chile especializada en estampado DTF, vinilo textil y personalización textil de alta fidelidad.
 
 ![NovaPrint Chile](assets/img/logo-novaprint.jpg)
 
@@ -22,7 +22,7 @@ Landing page moderna, rápida y 100% responsiva (Mobile-First) para **NovaPrint 
 
 4. **Catálogo de Productos:**
    - Tarjetas responsivas para: **Poleras, Polerones, Buzos, Gorras, Bolsas Reutilizables y Pedidos Corporativos**.
-   - Técnicas especificadas (Sublimación / DTF Textil).
+   - Técnicas especificadas (DTF Textil / Vinilo Textil).
    - Botón *"Cotizar este producto"* con mensaje prellenado en WhatsApp para cada prenda.
 
 5. **Precios Referenciales y Packs:**
@@ -41,7 +41,7 @@ Landing page moderna, rápida y 100% responsiva (Mobile-First) para **NovaPrint 
 7. **Proceso de Pedido (4 Pasos Claros):**
    - 1. Envíanos tu idea o logo.
    - 2. Cotización y muestra digital (mockup).
-   - 3. Estampamos con precisión DTF/Sublimación.
+   - 3. Estampamos con precisión DTF / Vinilo Textil.
    - 4. Retiro en Santiago o despacho a regiones.
 
 8. **Propuesta de Valor:**
