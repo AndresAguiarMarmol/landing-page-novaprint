@@ -3129,15 +3129,13 @@
         const saved = localStorage.getItem('novaprint_site_config');
         if (saved) {
           const parsed = JSON.parse(saved);
-          // Si el guardado anterior contiene fotos genéricas de unsplash en la galería, actualizar a las fotos reales
-          const hasUnsplash = parsed.gallery && parsed.gallery.some(item => item.image && item.image.includes('unsplash'));
-          if (parsed.version === 2 && !hasUnsplash) {
+          if (parsed && typeof parsed === 'object') {
             return {
               version: 2,
-              hero: parsed.hero || DEFAULT_CONFIG.hero,
-              about: parsed.about || DEFAULT_CONFIG.about,
+              hero: (typeof parsed.hero === 'string' && parsed.hero.trim()) ? parsed.hero.trim() : DEFAULT_CONFIG.hero,
+              about: (typeof parsed.about === 'string' && parsed.about.trim()) ? parsed.about.trim() : DEFAULT_CONFIG.about,
               products: { ...DEFAULT_CONFIG.products, ...(parsed.products || {}) },
-              gallery: Array.isArray(parsed.gallery) && parsed.gallery.length > 0 ? parsed.gallery : DEFAULT_CONFIG.gallery,
+              gallery: Array.isArray(parsed.gallery) ? parsed.gallery : DEFAULT_CONFIG.gallery,
               texts: { ...DEFAULT_CONFIG.texts, ...(parsed.texts || {}) }
             };
           }
@@ -3149,6 +3147,7 @@
     }
 
     function saveSiteConfig(config) {
+      if (!config.version) config.version = 2;
       localStorage.setItem('novaprint_site_config', JSON.stringify(config));
       activeSiteConfig = config;
       GALLERY_DATA = config.gallery;
@@ -3600,7 +3599,8 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
 
-        // Galería
+        // Galería: asegurar sincronización de la lista de trabajo con la configuración activa
+        adminGalleryList = JSON.parse(JSON.stringify(activeSiteConfig.gallery || []));
         renderAdminGalleryTable();
 
         // Cargar campos de textos
@@ -3669,7 +3669,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       // RENDERIZADO Y CRUD DE TABLA DE GALERÍA EN ADMIN
-      let adminGalleryList = JSON.parse(JSON.stringify(activeSiteConfig.gallery));
+      let adminGalleryList = JSON.parse(JSON.stringify(activeSiteConfig.gallery || []));
+      let editingGalleryIndex = null;
 
       function renderAdminGalleryTable() {
         const tbody = document.getElementById('adminGalleryTableBody');
@@ -3683,14 +3684,32 @@ document.addEventListener('DOMContentLoaded', () => {
             <td><strong>${item.title}</strong></td>
             <td><span class="badge-secondary" style="font-size:0.75rem;">${item.categoryLabel || item.category}</span></td>
             <td style="max-width:250px; font-size:0.8rem; color:var(--color-text-muted);">${item.description}</td>
-            <td>
-              <button type="button" class="admin-btn-action admin-btn-del" data-index="${index}">Eliminar</button>
+            <td style="white-space:nowrap;">
+              <button type="button" class="admin-btn-action admin-btn-edit" data-index="${index}" style="margin-right:0.4rem; background:var(--color-bg-alt); color:var(--color-primary); border:1px solid var(--color-border); cursor:pointer;">✏️ Editar</button>
+              <button type="button" class="admin-btn-action admin-btn-del" data-index="${index}">🗑️ Eliminar</button>
             </td>
           `;
+
+          tr.querySelector('.admin-btn-edit').addEventListener('click', () => {
+            editingGalleryIndex = index;
+            adminAddGalleryFormBox.style.display = 'block';
+            newGalTitle.value = item.title || '';
+            newGalCategory.value = item.category || 'poleras';
+            newGalImage.value = item.image || '';
+            newGalDesc.value = item.description || '';
+            const formTitle = document.getElementById('adminGalleryFormTitle');
+            if (formTitle) formTitle.textContent = '✏️ Editar Trabajo Existente';
+            newGalTitle.focus();
+            adminAddGalleryFormBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
 
           tr.querySelector('.admin-btn-del').addEventListener('click', () => {
             if (confirm(`¿Eliminar el trabajo "${item.title}" de la galería?`)) {
               adminGalleryList.splice(index, 1);
+              if (editingGalleryIndex === index) {
+                editingGalleryIndex = null;
+                adminAddGalleryFormBox.style.display = 'none';
+              }
               renderAdminGalleryTable();
             }
           });
@@ -3725,16 +3744,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (adminAddGalleryBtn) {
         adminAddGalleryBtn.addEventListener('click', () => {
+          editingGalleryIndex = null;
           adminAddGalleryFormBox.style.display = 'block';
           newGalTitle.value = '';
           newGalImage.value = '';
           newGalDesc.value = '';
+          const formTitle = document.getElementById('adminGalleryFormTitle');
+          if (formTitle) formTitle.textContent = 'Añadir Nuevo Trabajo';
           newGalTitle.focus();
         });
       }
 
       if (cancelAddGalBtn) {
         cancelAddGalBtn.addEventListener('click', () => {
+          editingGalleryIndex = null;
           adminAddGalleryFormBox.style.display = 'none';
         });
       }
@@ -3758,19 +3781,34 @@ document.addEventListener('DOMContentLoaded', () => {
             gorras: 'Gorras'
           };
 
-          const newItem = {
-            id: Date.now(),
-            title,
-            category,
-            categoryLabel: catLabels[category] || category,
-            description: desc || 'Personalización textil de alta calidad',
-            image
-          };
+          if (editingGalleryIndex !== null && adminGalleryList[editingGalleryIndex]) {
+            adminGalleryList[editingGalleryIndex] = {
+              ...adminGalleryList[editingGalleryIndex],
+              title,
+              category,
+              categoryLabel: catLabels[category] || category,
+              description: desc || 'Personalización textil de alta calidad',
+              image
+            };
+            editingGalleryIndex = null;
+            renderAdminGalleryTable();
+            adminAddGalleryFormBox.style.display = 'none';
+            showToast('Trabajo actualizado en la lista.');
+          } else {
+            const newItem = {
+              id: Date.now(),
+              title,
+              category,
+              categoryLabel: catLabels[category] || category,
+              description: desc || 'Personalización textil de alta calidad',
+              image
+            };
 
-          adminGalleryList.unshift(newItem);
-          renderAdminGalleryTable();
-          adminAddGalleryFormBox.style.display = 'none';
-          showToast('Trabajo añadido a la lista.');
+            adminGalleryList.unshift(newItem);
+            renderAdminGalleryTable();
+            adminAddGalleryFormBox.style.display = 'none';
+            showToast('Trabajo añadido a la lista.');
+          }
         });
       }
 
@@ -3806,18 +3844,19 @@ document.addEventListener('DOMContentLoaded', () => {
           };
 
           const updatedConfig = {
+            version: 2,
             texts: updatedTexts,
-            hero: document.getElementById('adminInput_hero').value.trim() || DEFAULT_CONFIG.hero,
-            about: document.getElementById('adminInput_about').value.trim() || DEFAULT_CONFIG.about,
+            hero: document.getElementById('adminInput_hero').value.trim() || activeSiteConfig.hero || DEFAULT_CONFIG.hero,
+            about: document.getElementById('adminInput_about').value.trim() || activeSiteConfig.about || DEFAULT_CONFIG.about,
             products: {
-              poleras: document.getElementById('adminInput_poleras').value.trim() || DEFAULT_CONFIG.products.poleras,
-              polerones: document.getElementById('adminInput_polerones').value.trim() || DEFAULT_CONFIG.products.polerones,
-              buzos: document.getElementById('adminInput_buzos').value.trim() || DEFAULT_CONFIG.products.buzos,
-              gorras: document.getElementById('adminInput_gorras').value.trim() || DEFAULT_CONFIG.products.gorras,
-              bolsas: document.getElementById('adminInput_bolsas').value.trim() || DEFAULT_CONFIG.products.bolsas,
-              corporativos: document.getElementById('adminInput_corporativos').value.trim() || DEFAULT_CONFIG.products.corporativos
+              poleras: document.getElementById('adminInput_poleras').value.trim() || (activeSiteConfig.products && activeSiteConfig.products.poleras) || DEFAULT_CONFIG.products.poleras,
+              polerones: document.getElementById('adminInput_polerones').value.trim() || (activeSiteConfig.products && activeSiteConfig.products.polerones) || DEFAULT_CONFIG.products.polerones,
+              buzos: document.getElementById('adminInput_buzos').value.trim() || (activeSiteConfig.products && activeSiteConfig.products.buzos) || DEFAULT_CONFIG.products.buzos,
+              gorras: document.getElementById('adminInput_gorras').value.trim() || (activeSiteConfig.products && activeSiteConfig.products.gorras) || DEFAULT_CONFIG.products.gorras,
+              bolsas: document.getElementById('adminInput_bolsas').value.trim() || (activeSiteConfig.products && activeSiteConfig.products.bolsas) || DEFAULT_CONFIG.products.bolsas,
+              corporativos: document.getElementById('adminInput_corporativos').value.trim() || (activeSiteConfig.products && activeSiteConfig.products.corporativos) || DEFAULT_CONFIG.products.corporativos
             },
-            gallery: adminGalleryList.length > 0 ? adminGalleryList : DEFAULT_CONFIG.gallery
+            gallery: Array.isArray(adminGalleryList) ? adminGalleryList : DEFAULT_CONFIG.gallery
           };
 
           saveSiteConfig(updatedConfig);

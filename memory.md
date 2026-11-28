@@ -8,11 +8,12 @@ Registro de todo lo que debe preservarse entre sesiones de trabajo: arquitectura
 ## 1. Estructura de datos y persistencia
 
 ### A. Persistencia y Configuración Dinámica de Fotos y Textos
-- **Clave `localStorage` (`novaprint_site_config`):** Guarda la configuración integral personalizada por el usuario administrador:
-  - `hero`, `about`: Fotografías principales.
+- **Clave `localStorage` (`novaprint_site_config`):** Guarda la configuración integral personalizada por el usuario administrador con prioridad absoluta sobre los valores por defecto (`DEFAULT_CONFIG`):
+  - `hero`, `about`: Fotografías principales personalizadas.
   - `products`: Objeto con las 6 fotografías del catálogo (poleras, polerones, buzos, gorras, bolsas, corporativos).
-  - `gallery`: Arreglo de trabajos del portafolio con su título, categoría, descripción y foto.
+  - `gallery`: Arreglo de trabajos del portafolio con su título, categoría, descripción y foto (admite edición completa, eliminación e inserción).
   - `texts`: Objeto con todos los textos editables: Misión, Visión, Historia párrafos 1 y 2, Título de Quiénes Somos, Titular y subtítulo del Hero, Badges de confianza, Precios y descripciones de los 3 planes, Teléfono, Ubicación y Horarios de atención.
+  - Al recargar la página (`F5`), `loadSiteConfig()` respeta íntegramente las personalizaciones del usuario sin sobreescribirlas con las fotos predeterminadas.
 - **Clave `sessionStorage` (`novaprint_admin_auth`):** Almacena el estado de autenticación de la sesión del administrador (`"true"` tras ingresar la clave `BenChrist2026`).
 - **Canal Principal de Conversión:** WhatsApp directo a `+56 9 7495 9200` (`https://wa.me/56974959200`).
 - **Cotizador Rápido:** Formulario dinámico que captura Nombre, Tipo de prenda o pack, Cantidad estimada y Detalles, generando un mensaje estructurado con codificación URI para WhatsApp.
@@ -67,6 +68,11 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
+- **2026-11-28 (Corrección de Persistencia en Diseños Propios tras Refrescar):**
+  - Se corrigió la condición restrictiva en `loadSiteConfig()` que descartaba la configuración guardada por el usuario en `localStorage` si faltaba la propiedad de versión o por detección de imágenes externas, lo que ocasionaba que las fotos por defecto volvieran a aparecer al recargar la página.
+  - Se garantizó que `saveSiteConfig()` estructure e inyecte siempre `version: 2` y conserve fielmente las modificaciones en portada, catálogo de productos y galería.
+  - Se añadió la capacidad de editar trabajos existentes ("✏️ Editar") en la tabla de administración de la galería y se sincronizó `adminGalleryList` en cada apertura del panel.
+  - Se implementó la prueba automatizada `tests/test_persistence.js` vinculada a `npm test`.
 - **2026-11-28 (Créditos de Análisis/Diseño y Sistema de Versión Fija de Compilación):**
   - Se incorporó la barra de créditos y compilación en el footer (`.footer-credits`): `"Análisis/Diseño de Andres Aguiar V", 2026,11,001  , "Santiago de Chile Contacto +56933395447 - Whatsapp +56933395447"`.
   - Se creó el archivo `version.json` y el script `scripts/compile.js` para gestionar e inyectar de manera fija el año actual, mes actual y número consecutivo de compilación al compilar la app.
