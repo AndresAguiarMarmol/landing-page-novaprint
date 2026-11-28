@@ -19,7 +19,9 @@ const requiredIds = [
   'textPricePackAmount', 'textPricePackDesc', 'textContactPhone', 'textContactLocation', 'textContactSchedule',
   // Inputs del panel de textos
   'adminText_aboutTitle', 'adminText_aboutStory1', 'adminText_aboutStory2',
-  'adminText_mision', 'adminText_vision', 'adminText_heroTitle', 'adminText_heroSubtitle'
+  'adminText_mision', 'adminText_vision', 'adminText_heroTitle', 'adminText_heroSubtitle',
+  // Footer y créditos de compilación
+  'footerCredits'
 ];
 
 let allOk = true;
@@ -59,6 +61,12 @@ if (sublimaCount > 0) {
 // Validar que Vinilo / Vinil esté presente
 if (!html.includes('Vinil') && !html.includes('Vinilo')) {
   console.error('Vinilo Textil not found in index.html');
+  allOk = false;
+}
+
+// Validar créditos de autor y compilación
+if (!html.includes('Andres Aguiar V') || !html.includes('+56933395447')) {
+  console.error('Credits for Andres Aguiar V or contact +56933395447 not found');
   allOk = false;
 }
 

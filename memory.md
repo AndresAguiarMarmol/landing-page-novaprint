@@ -58,11 +58,20 @@ Decisiones tomadas para la Landing Page NovaPrint:
 - **Lightbox / Visor Modal:** Implementado en JavaScript puro con navegación previa/siguiente, cierre por botón ✕, clic exterior y teclas de acceso rápido (Escape, Flechas).
 - **Acordeón FAQ Accesible:** Comportamiento toggle que calcula dinámicamente `maxHeight` para transiciones fluidas.
 - **Botón Flotante Fijo:** Botón de WhatsApp permanente en la esquina inferior derecha con animación pulsante y tooltip informativo.
+- **Créditos y Versión Fija de Compilación en Footer:**
+  - Texto oficial incorporado al pie del sitio: `"Análisis/Diseño de Andres Aguiar V", año,mes,consecutivo  , "Santiago de Chile Contacto +56933395447 - Whatsapp +56933395447"`.
+  - Los valores `año,mes,consecutivo` (actualmente `2026,11,001`) son datos fijos y estáticos grabados en tiempo de compilación mediante `scripts/compile.js` y `version.json`, permaneciendo inmutables en tiempo de ejecución hasta una nueva compilación.
+  - Los datos de contacto cuentan con hipervínculos funcionales directos hacia llamada telefónica (`tel:+56933395447`) y chat de WhatsApp (`https://wa.me/56933395447`).
 
 ---
 
 ## 3. Historial de cambios
 
+- **2026-11-28 (Créditos de Análisis/Diseño y Sistema de Versión Fija de Compilación):**
+  - Se incorporó la barra de créditos y compilación en el footer (`.footer-credits`): `"Análisis/Diseño de Andres Aguiar V", 2026,11,001  , "Santiago de Chile Contacto +56933395447 - Whatsapp +56933395447"`.
+  - Se creó el archivo `version.json` y el script `scripts/compile.js` para gestionar e inyectar de manera fija el año actual, mes actual y número consecutivo de compilación al compilar la app.
+  - Se configuró `package.json` con los scripts `"build": "node scripts/compile.js"` y `"compile": "node scripts/compile.js --next"`.
+  - Se añadieron aserciones en `tests/validate_landing.js` validando la presencia del ID `footerCredits`, el autor Andres Aguiar V y el teléfono de contacto.
 - **2026-11-28 (Corrección de Accesibilidad y Visibilidad en Panel de Configuración):**
   - Se corrigió el problema en el panel de administración donde la barra horizontal de pestañas y/o el scroll se ocultaban bajo el contenido.
   - Se implementó diseño adaptativo con botones estilo *pills* envolventes (`flex-wrap: wrap`), eliminando el forzado de scroll horizontal y garantizando que todas las pestañas (Portada, Catálogo, Galería, Textos y Respaldos) sean inmediatamente visibles y clickeables en cualquier resolución o dispositivo.

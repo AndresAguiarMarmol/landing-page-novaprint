@@ -1,0 +1,20 @@
+{
+  "name": "landing-page-novaprint",
+  "version": "1.0.0",
+  "description": "Landing Page comercial de alta conversión para NovaPrint SpA (Santiago, Chile)",
+  "main": "index.html",
+  "scripts": {
+    "build": "node scripts/compile.js",
+    "compile": "node scripts/compile.js --next",
+    "test": "node tests/validate_landing.js"
+  },
+  "keywords": [
+    "novaprint",
+    "dtf",
+    "vinilo-textil",
+    "chile",
+    "landing-page"
+  ],
+  "author": "Andres Aguiar V",
+  "license": "ISC"
+}
