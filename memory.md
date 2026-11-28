@@ -41,6 +41,7 @@ Decisiones tomadas para la Landing Page NovaPrint:
   - **Acceso:** Mediante botón discreto en el footer (`🔒 Configuración`) o atajo de teclado global `Ctrl + Shift + A` (o `Alt + A`).
   - **Pestaña "📝 Textos & Contenidos":** Permite editar a voluntad Misión, Visión, Quiénes Somos (título y 2 párrafos de historia), Titular y Subtítulo del Hero, Badges de confianza, Precios de los 3 planes (Monto y descripciones) y Datos de Contacto (Teléfono WhatsApp, Ubicación y Horarios).
   - **Pestañas de Fotos y Galería:** Permite cambiar fotos del Hero, Quiénes Somos, los 6 productos del catálogo, y gestionar de forma completa la Galería (añadir, editar, eliminar ítems). Admite rutas locales (`assets/img/...`), URLs remotas, o subida directa de archivos convertidos a base64 Data URL vía `FileReader`.
+  - **Navegación de Pestañas y Accesibilidad:** Barra de navegación rediseñada con formato *pills* envolventes (`flex-wrap: wrap; gap: 0.5rem;`), `flex-shrink: 0` y `z-index: 20`, garantizando que todas las pestañas estén 100% visibles y accesibles sin desbordes horizontales ni barras de scroll ocultas. El cuerpo del panel cuenta con `flex: 1 1 auto; min-height: 0; overflow-y: auto;` y la barra inferior de guardado (`.admin-panel-footer`) permanece siempre accesible sin ser empujada fuera de la vista.
   - **Respaldos y Portabilidad:** Incluye funciones para descargar la configuración completa (fotos + textos) en archivo `.json`, cargar respaldos, copiar el JSON al portapapeles y restablecer fotos y textos de fábrica.
 - **Archivo Único Autocontenido (`index.html`):** Desarrollado en un solo archivo con HTML5 semántico, CSS3 puro en `<style>` y JavaScript Vanilla en `<script>`, sin dependencias complejas ni backend. Es 100% compatible con apertura directa por doble clic (`file://`) y publicación inmediata en GitHub Pages o cualquier hosting estático.
 - **Identidad Visual y Paleta Oficial:**
@@ -62,6 +63,11 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
+- **2026-11-28 (Corrección de Accesibilidad y Visibilidad en Panel de Configuración):**
+  - Se corrigió el problema en el panel de administración donde la barra horizontal de pestañas y/o el scroll se ocultaban bajo el contenido.
+  - Se implementó diseño adaptativo con botones estilo *pills* envolventes (`flex-wrap: wrap`), eliminando el forzado de scroll horizontal y garantizando que todas las pestañas (Portada, Catálogo, Galería, Textos y Respaldos) sean inmediatamente visibles y clickeables en cualquier resolución o dispositivo.
+  - Se blindó la estructura flexbox de `.admin-panel-card` con `flex-shrink: 0`, `min-height: 0` en `.admin-panel-body` y fijación de cabecera y pie (`.admin-panel-footer`), evitando que la barra inferior de guardado se empuje fuera de pantalla.
+  - Se añadió reseteo automático de scroll vertical en el cuerpo del panel al alternar entre pestañas y soporte responsive específico en `@media (max-width: 768px)`.
 - **2026-11-27 (Integración de Fotos Reales y Despliegue en GitHub):**
   - Se organizaron y normalizaron las 32 fotos reales aportadas por el usuario en `assets/img/` a nombres web-safe compatibles con Safari/iOS y GitHub Pages.
   - Se configuró la foto real de portada Hero (`assets/img/polera-blanca-capibara.jpeg`), productos (`polera-kinder-2026.jpeg`) y se estructuró la galería con 18 trabajos reales de NovaPrint (poleras infantiles de animales, graduación kinder, packs navideños familiares, polera vinil Veneka 58, etc.).
