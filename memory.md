@@ -37,6 +37,11 @@ La galería interactiva de fotos se alimenta del arreglo JavaScript estructurado
 
 Decisiones tomadas para la Landing Page NovaPrint:
 
+- **Navegación Exclusiva por Vistas / Pestañas (SPA):**
+  - **Pantalla de Inicio Única al Arrancar:** Al cargar o iniciar la aplicación, se despliega exclusivamente la pantalla de inicio (Hero `#inicio`), ocultando todas las demás pestañas mediante `.app-view { display: none !important; }` para impedir el desplazamiento vertical libre hacia abajo hacia las demás secciones.
+  - **Vistas Exclusivas por Opción:** Las secciones (`#nosotros`, `#productos`, `#precios`, `#galeria`, `#proceso`, `#faq`, `#contacto`) sólo se revelan al pulsar o tocar su respectiva opción en la barra superior de escritorio, menú móvil desplegable o enlaces del footer.
+  - **Función `switchAppView(viewId)`:** Alterna la visibilidad ocultando la sección activa anterior, activando la solicitada con animación fluida `appViewFadeIn`, desplazando suavemente la pantalla al tope (`top: 0`), marcando el estado activo en la barra de navegación y sincronizando el historial de navegación del navegador (`pushState` y `popstate`).
+  - **Espaciado y Adaptabilidad:** Se fijó un padding superior de 110px para todas las vistas no-hero garantizando que los encabezados y badges no queden traslapados bajo el navbar fijo de 76px.
 - **Panel de Administración Protegido por Contraseña:**
   - **Contraseña:** `BenChrist2026`.
   - **Acceso:** Mediante botón discreto en el footer (`🔒 Configuración`) o atajo de teclado global `Ctrl + Shift + A` (o `Alt + A`).
@@ -67,6 +72,12 @@ Decisiones tomadas para la Landing Page NovaPrint:
 ---
 
 ## 3. Historial de cambios
+
+- **2026-11-29 (Navegación Exclusiva por Vistas / Pestañas al Arrancar - Compilación 2026 11 005):**
+  - **Arranque en pantalla de inicio exclusiva:** Al cargar la app, se muestra única y exclusivamente la pantalla de portada (`#inicio`), bloqueando el desplazamiento hacia abajo hacia las demás secciones.
+  - **Pestañas por demanda:** Las secciones de Quiénes Somos (`#nosotros`), Catálogo de Productos (`#productos`), Precios y Packs (`#precios`), Galería de Trabajos (`#galeria`), Cómo Hacer tu Pedido y Garantía (`#proceso`), Preguntas Frecuentes (`#faq`) y Contacto / Cotizador (`#contacto`) se visualizan únicamente cuando el usuario toca sus opciones en la barra de navegación superior, en el menú móvil hamburguesa o en los accesos directos (ej: botón "Ver Precios y Packs" del Hero).
+  - **Manejo de navegación y responsive:** Implementación de `switchAppView(viewId)` con animación CSS suave de entrada, scroll automático arriba (`top: 0`), cierre automático del menú móvil al seleccionar pestaña y soporte para historial del navegador (`popstate`).
+  - **Suite de pruebas y compilación:** Se creó `tests/test_tab_navigation.js` incorporado en `npm test`, se ejecutó la suite completa con éxito y se compiló a la versión consecutiva `2026 11 005`.
 
 - **2026-11-29 (Formato de Compilación en Footer - Año Mes Consecutivo):**
   - Se actualizó el formato del pie de página para que muestre exactamente `año mes consecutivo` separados por espacio (`YYYY MM NNN`, actualmente `2026 11 004`) en lugar de comas.

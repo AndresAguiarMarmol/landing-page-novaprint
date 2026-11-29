@@ -362,6 +362,50 @@
       color: var(--color-secondary);
     }
 
+    .nav-link.active {
+      color: var(--color-cta) !important;
+    }
+    .nav-link.active::after {
+      width: 100% !important;
+      background: var(--color-cta) !important;
+    }
+
+    .mobile-nav-link.active {
+      color: var(--color-cta) !important;
+      border-bottom-color: var(--color-cta) !important;
+      padding-left: 0.5rem;
+    }
+
+    /* VISTAS EXCLUSIVAS POR PESTAÑA (SPA APP-VIEW) */
+    .app-view {
+      display: none !important;
+    }
+
+    .app-view.active {
+      display: block !important;
+      animation: appViewFadeIn 0.3s ease-in-out;
+    }
+
+    .hero-section.app-view.active {
+      display: block !important;
+    }
+
+    .app-view:not(.hero-section) {
+      padding-top: 110px;
+      min-height: calc(100vh - 200px);
+    }
+
+    @keyframes appViewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     /* HERO SECTION */
     .hero-section {
       padding-top: 130px;
@@ -2037,12 +2081,13 @@
       <!-- Menú Escritorio -->
       <nav aria-label="Navegación principal">
         <ul class="nav-links">
-          <li><a href="#inicio" class="nav-link">Inicio</a></li>
+          <li><a href="#inicio" class="nav-link active">Inicio</a></li>
           <li><a href="#nosotros" class="nav-link">Quiénes Somos</a></li>
           <li><a href="#productos" class="nav-link">Productos</a></li>
           <li><a href="#precios" class="nav-link">Precios</a></li>
           <li><a href="#galeria" class="nav-link">Galería</a></li>
           <li><a href="#proceso" class="nav-link">Cómo Pedir</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
           <li><a href="#contacto" class="nav-link">Contacto</a></li>
         </ul>
       </nav>
@@ -2068,7 +2113,7 @@
   <!-- Menú Desplegable Móvil -->
   <div class="mobile-menu" id="mobileMenu">
     <ul class="mobile-nav-links">
-      <li><a href="#inicio" class="mobile-nav-link">Inicio</a></li>
+      <li><a href="#inicio" class="mobile-nav-link active">Inicio</a></li>
       <li><a href="#nosotros" class="mobile-nav-link">Quiénes Somos</a></li>
       <li><a href="#productos" class="mobile-nav-link">Catálogo de Productos</a></li>
       <li><a href="#precios" class="mobile-nav-link">Precios y Packs</a></li>
@@ -2088,7 +2133,7 @@
   <!-- ========================================================================= -->
   <!-- 2. HERO SECTION (PORTADA)                                                -->
   <!-- ========================================================================= -->
-  <section class="hero-section" id="inicio">
+  <section class="hero-section app-view active" id="inicio">
     <div class="container">
       <div class="hero-grid">
         <div class="hero-content">
@@ -2153,7 +2198,7 @@
   <!-- ========================================================================= -->
   <!-- 3. QUIÉNES SOMOS, MISIÓN Y VISIÓN                                        -->
   <!-- ========================================================================= -->
-  <section class="section section-alt" id="nosotros">
+  <section class="section section-alt app-view" id="nosotros">
     <div class="container">
       <div class="about-grid">
         <div class="about-text">
@@ -2218,7 +2263,7 @@
   <!-- ========================================================================= -->
   <!-- 4. CATÁLOGO DE PRODUCTOS                                                 -->
   <!-- ========================================================================= -->
-  <section class="section" id="productos">
+  <section class="section app-view" id="productos">
     <div class="container">
       <div class="section-header">
         <span class="badge-secondary">Nuestras Líneas</span>
@@ -2362,7 +2407,7 @@
   <!-- ========================================================================= -->
   <!-- 5. PRECIOS REFERENCIALES Y PACKS                                         -->
   <!-- ========================================================================= -->
-  <section class="section section-alt" id="precios">
+  <section class="section section-alt app-view" id="precios">
     <div class="container">
       <div class="section-header">
         <span class="badge-accent">Tarifas Transparentes</span>
@@ -2510,7 +2555,7 @@
   <!-- ========================================================================= -->
   <!-- 6. GALERÍA DE FOTOS INTERACTIVA (PORTAFOLIO)                             -->
   <!-- ========================================================================= -->
-  <section class="section" id="galeria">
+  <section class="section app-view" id="galeria">
     <div class="container">
       <div class="section-header">
         <span class="badge-secondary">Portafolio</span>
@@ -2557,7 +2602,7 @@
   <!-- ========================================================================= -->
   <!-- 7. PROCESO DE PEDIDO (4 PASOS)                                           -->
   <!-- ========================================================================= -->
-  <section class="section section-alt" id="proceso">
+  <section class="section section-alt app-view" id="proceso">
     <div class="container">
       <div class="section-header">
         <span class="badge-accent">Rápido y Simple</span>
@@ -2610,7 +2655,7 @@
   <!-- ========================================================================= -->
   <!-- 8. PROPUESTA DE VALOR (¿POR QUÉ NOVAPRINT?)                               -->
   <!-- ========================================================================= -->
-  <section class="section">
+  <section class="section app-view" data-view-group="proceso">
     <div class="container">
       <div class="section-header">
         <span class="badge-secondary">Garantía de Calidad</span>
@@ -2685,7 +2730,7 @@
   <!-- ========================================================================= -->
   <!-- 9. PREGUNTAS FRECUENTES (FAQ)                                            -->
   <!-- ========================================================================= -->
-  <section class="section section-alt" id="faq">
+  <section class="section section-alt app-view" id="faq">
     <div class="container">
       <div class="section-header">
         <span class="badge-secondary">Dudas Resueltas</span>
@@ -2767,7 +2812,7 @@
   <!-- ========================================================================= -->
   <!-- 10. CONTACTO Y COTIZADOR RÁPIDO                                          -->
   <!-- ========================================================================= -->
-  <section class="section" id="contacto">
+  <section class="section app-view" id="contacto">
     <div class="container">
       <div class="section-header">
         <span class="badge-accent">¡Hablemos de tu Proyecto!</span>
@@ -2891,6 +2936,8 @@
             <li><a href="#precios" class="footer-link">Precios Referenciales</a></li>
             <li><a href="#galeria" class="footer-link">Galería de Trabajos</a></li>
             <li><a href="#proceso" class="footer-link">Cómo Hacer tu Pedido</a></li>
+            <li><a href="#faq" class="footer-link">Preguntas Frecuentes</a></li>
+            <li><a href="#contacto" class="footer-link">Contacto y Cotizador</a></li>
           </ul>
         </div>
 
@@ -2917,7 +2964,7 @@
           </button>
         </div>
       </div>
-      <div class="footer-credits" id="footerCredits">"Análisis/Diseño de Andres Aguiar V", 2026 11 004, "Santiago de Chile Contacto <a href="tel:+56933395447" class="dev-link">+56933395447</a> - Whatsapp <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer" class="dev-link">+56933395447</a>"</div>
+      <div class="footer-credits" id="footerCredits">"Análisis/Diseño de Andres Aguiar V", 2026 11 005, "Santiago de Chile Contacto <a href="tel:+56933395447" class="dev-link">+56933395447</a> - Whatsapp <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer" class="dev-link">+56933395447</a>"</div>
     </div>
   </footer>
 
@@ -3478,15 +3525,96 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       function closeMenu() {
-        mobileMenu.classList.remove('open');
-        menuToggle.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
+        if (mobileMenu && menuToggle) {
+          mobileMenu.classList.remove('open');
+          menuToggle.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        }
       }
 
       if (menuToggle && mobileMenu) {
         menuToggle.addEventListener('click', toggleMenu);
         mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
       }
+
+      // =======================================================================
+      // NAVEGACIÓN POR VISTAS / PESTAÑAS EXCLUSIVAS (SPA)
+      // Al iniciar la App, solo aparece la pantalla de inicio y no se permite
+      // el acceso hacia abajo de las demás pestañas. Se ven solo al tocarlas.
+      // =======================================================================
+      const VALID_VIEWS = ['inicio', 'nosotros', 'productos', 'precios', 'galeria', 'proceso', 'faq', 'contacto'];
+
+      function switchAppView(targetId, updateHistory = true) {
+        if (!VALID_VIEWS.includes(targetId)) {
+          targetId = 'inicio';
+        }
+
+        // 1. Ocultar todas las vistas principales
+        const views = document.querySelectorAll('.app-view');
+        views.forEach(v => v.classList.remove('active'));
+
+        // 2. Mostrar la vista seleccionada
+        const targetView = document.getElementById(targetId);
+        if (targetView) {
+          targetView.classList.add('active');
+        }
+
+        // 3. Mostrar elementos vinculados al grupo (ej: propuesta de valor con proceso)
+        const groupViews = document.querySelectorAll(`[data-view-group="${targetId}"]`);
+        groupViews.forEach(gv => gv.classList.add('active'));
+
+        // 4. Actualizar enlaces activos en barra superior y menú móvil
+        const allNavLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+        allNavLinks.forEach(link => {
+          const href = link.getAttribute('href');
+          if (href === `#${targetId}`) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+
+        // 5. Cerrar menú móvil si está desplegado
+        closeMenu();
+
+        // 6. Desplazar hacia arriba de la pantalla de forma suave
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // 7. Sincronizar estado en historial
+        if (updateHistory) {
+          try {
+            history.pushState({ view: targetId }, '', `#${targetId}`);
+          } catch (e) {
+            window.location.hash = targetId;
+          }
+        }
+      }
+
+      // Delegación de clics para cualquier enlace de navegación interna
+      document.addEventListener('click', (e) => {
+        const anchor = e.target.closest('a[href^="#"]');
+        if (!anchor) return;
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
+        const targetId = href.substring(1);
+        if (VALID_VIEWS.includes(targetId)) {
+          e.preventDefault();
+          switchAppView(targetId);
+        }
+      });
+
+      // Soportar botones atrás / adelante del navegador
+      window.addEventListener('popstate', () => {
+        const hash = window.location.hash.replace('#', '');
+        if (VALID_VIEWS.includes(hash)) {
+          switchAppView(hash, false);
+        } else {
+          switchAppView('inicio', false);
+        }
+      });
+
+      // Al iniciar la App, debe aparecer SOLO la pantalla de inicio
+      switchAppView('inicio', false);
 
       // 2. RENDERIZADO Y FILTRO DE GALERÍA
       const galleryGrid = document.getElementById('galleryGrid');
