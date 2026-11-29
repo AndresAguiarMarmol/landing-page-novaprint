@@ -31,14 +31,15 @@ const now = new Date();
 const currentYear = now.getFullYear();
 const currentMonth = String(now.getMonth() + 1).padStart(2, '0');
 
-let nextConsecutiveNum = parseInt(versionData.consecutive || '1', 10);
-// Si se pasa el argumento --next o se compila de nuevo, incrementamos
-if (process.argv.includes('--next') || process.argv.includes('-n')) {
+let nextConsecutiveNum = parseInt(versionData.consecutive || '0', 10);
+// Por cada compilación se incrementa la versión consecutiva (salvo que explícitamente se pase --no-increment)
+if (!process.argv.includes('--no-increment')) {
   nextConsecutiveNum += 1;
 }
 
 const consecutiveStr = String(nextConsecutiveNum).padStart(3, '0');
-const formattedVersion = `${currentYear},${currentMonth},${consecutiveStr}`;
+// Formato requerido: año mes consecutivo (separados por espacio)
+const formattedVersion = `${currentYear} ${currentMonth} ${consecutiveStr}`;
 
 versionData.year = currentYear;
 versionData.month = currentMonth;
@@ -53,7 +54,7 @@ fs.writeFileSync(versionFilePath, JSON.stringify(versionData, null, 2) + '\n', '
 let html = fs.readFileSync(htmlFilePath, 'utf8');
 
 // Generar el bloque del footer
-const devCreditHtml = `<div class="footer-credits" id="footerCredits">"Análisis/Diseño de Andres Aguiar V", ${formattedVersion}  , "Santiago de Chile Contacto <a href="tel:+56933395447" class="dev-link">+56933395447</a> - Whatsapp <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer" class="dev-link">+56933395447</a>"</div>`;
+const devCreditHtml = `<div class="footer-credits" id="footerCredits">"Análisis/Diseño de Andres Aguiar V", ${formattedVersion}, "Santiago de Chile Contacto <a href="tel:+56933395447" class="dev-link">+56933395447</a> - Whatsapp <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer" class="dev-link">+56933395447</a>"</div>`;
 
 const creditRegex = /<div class="footer-credits" id="footerCredits">[\s\S]*?<\/div>/;
 
@@ -74,4 +75,4 @@ if (creditRegex.test(html)) {
 fs.writeFileSync(htmlFilePath, html, 'utf8');
 
 console.log(`[NovaPrint Compilación] Compilación ${formattedVersion} aplicada exitosamente en index.html.`);
-console.log(`Texto generado: "Análisis/Diseño de Andres Aguiar V", ${formattedVersion}  , "Santiago de Chile Contacto +56933395447 - Whatsapp +56933395447"`);
+console.log(`Texto generado: "Análisis/Diseño de Andres Aguiar V", ${formattedVersion}, "Santiago de Chile Contacto +56933395447 - Whatsapp +56933395447"`);

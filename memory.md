@@ -60,13 +60,18 @@ Decisiones tomadas para la Landing Page NovaPrint:
 - **Acordeón FAQ Accesible:** Comportamiento toggle que calcula dinámicamente `maxHeight` para transiciones fluidas.
 - **Botón Flotante Fijo:** Botón de WhatsApp permanente en la esquina inferior derecha con animación pulsante y tooltip informativo.
 - **Créditos y Versión Fija de Compilación en Footer:**
-  - Texto oficial incorporado al pie del sitio: `"Análisis/Diseño de Andres Aguiar V", año,mes,consecutivo  , "Santiago de Chile Contacto +56933395447 - Whatsapp +56933395447"`.
-  - Los valores `año,mes,consecutivo` (actualmente `2026,11,001`) son datos fijos y estáticos grabados en tiempo de compilación mediante `scripts/compile.js` y `version.json`, permaneciendo inmutables en tiempo de ejecución hasta una nueva compilación.
+  - Texto oficial incorporado al pie del sitio: `"Análisis/Diseño de Andres Aguiar V", año mes consecutivo, "Santiago de Chile Contacto +56933395447 - Whatsapp +56933395447"`.
+  - Los valores `año mes consecutivo` (ej: `2026 11 004`) son datos fijos grabados en tiempo de compilación mediante `scripts/compile.js` y `version.json`, donde el año y el mes corresponden a los actuales del sistema y el número final es la versión consecutiva incrementada automáticamente en cada compilación.
   - Los datos de contacto cuentan con hipervínculos funcionales directos hacia llamada telefónica (`tel:+56933395447`) y chat de WhatsApp (`https://wa.me/56933395447`).
 
 ---
 
 ## 3. Historial de cambios
+
+- **2026-11-29 (Formato de Compilación en Footer - Año Mes Consecutivo):**
+  - Se actualizó el formato del pie de página para que muestre exactamente `año mes consecutivo` separados por espacio (`YYYY MM NNN`, actualmente `2026 11 004`) en lugar de comas.
+  - Se modificó `scripts/compile.js` para que cualquier ejecución de compilación (`npm run build` o `npm run compile`) incremente automáticamente la versión consecutiva, sincronizando `version.json` e `index.html`.
+
 
 - **2026-11-29 (Sincronización de Selección del PC y Eliminación de Duplicados en Galería - v5):**
   - **Eliminación de duplicados en la galería:** Se eliminaron las 17 fotos JPEG antiguas que duplicaban los diseños de las nuevas poleras WebP. La galería queda conformada por los 41 modelos únicos de poleras seleccionados y filtrados por el usuario en el PC, más el afiche promocional oficial (42 ítems sin ninguna repetición).
