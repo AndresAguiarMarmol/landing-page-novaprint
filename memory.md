@@ -68,6 +68,13 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
+- **2026-11-29 (Sincronización de 50 Fotos de Poleras y Despliegue Móvil/GitHub):**
+  - Se añadieron y subieron al repositorio GitHub (`origin/main`) 50 nuevas fotos de poleras en formato WebP (`Polera_001.webp` a `Polera_051.webp`) y la versión web-safe `assets/img/aca-tu-diseno.jpg`.
+  - Se actualizó `index.html` a la versión de configuración `3`: `DEFAULT_CONFIG.version = 3`, fijando `assets/img/Polera_001.webp` como foto por defecto en el catálogo de poleras y enriqueciendo la galería con los nuevos modelos.
+  - Se implementó en `loadSiteConfig()` una migración automática que actualiza la imagen predeterminada en teléfonos u otros navegadores con caché previa a la nueva foto oficial, manteniendo intacta cualquier personalización propia que el usuario haya guardado.
+  - Se verificó la suite de tests automatizada (`npm test` con `validate_landing.js` y `test_persistence.js`) y se desplegaron los cambios a GitHub Pages.
+
+
 - **2026-11-28 (Corrección de Persistencia en Diseños Propios tras Refrescar):**
   - Se corrigió la condición restrictiva en `loadSiteConfig()` que descartaba la configuración guardada por el usuario en `localStorage` si faltaba la propiedad de versión o por detección de imágenes externas, lo que ocasionaba que las fotos por defecto volvieran a aparecer al recargar la página.
   - Se garantizó que `saveSiteConfig()` estructure e inyecte siempre `version: 2` y conserve fielmente las modificaciones en portada, catálogo de productos y galería.

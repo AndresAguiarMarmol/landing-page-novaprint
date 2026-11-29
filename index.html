@@ -2229,7 +2229,7 @@
         <article class="product-card">
           <div class="product-img-wrap">
             <span class="product-pill">Básico & Premium</span>
-            <img id="prodImg_poleras" src="assets/img/polera-blanca-capibara.jpeg" alt="Poleras personalizadas estampadas" class="product-img" loading="lazy">
+            <img id="prodImg_poleras" src="assets/img/Polera_001.webp" alt="Poleras personalizadas estampadas" class="product-img" loading="lazy">
           </div>
           <div class="product-body">
             <h3 class="product-title">Poleras Personalizadas</h3>
@@ -2933,11 +2933,11 @@
      * CONFIGURACIÓN BASE Y FOTOS POR DEFECTO DE NOVAPRINT
      */
     const DEFAULT_CONFIG = {
-      version: 2,
+      version: 3,
       hero: "assets/img/polera-blanca-capibara.jpeg",
       about: "assets/img/promo-navidad-dtf.jpeg",
       products: {
-        poleras: "assets/img/polera-blanca-capibara.jpeg",
+        poleras: "assets/img/Polera_001.webp",
         polerones: "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80",
         buzos: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=700&q=80",
         gorras: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80",
@@ -2973,6 +2973,54 @@
         contactSchedule: "Lunes a Viernes: 09:00 - 18:30 hrs<br>Sábados: 10:00 - 14:00 hrs"
       },
       gallery: [
+        {
+          "id": 101,
+          "title": "Polera Estampada DTF - Modelo 01",
+          "category": "poleras",
+          "categoryLabel": "Poleras",
+          "description": "Estampado DTF textil de alta definición sobre algodón peinado",
+          "image": "assets/img/Polera_001.webp"
+        },
+        {
+          "id": 102,
+          "title": "Polera Estampada DTF - Modelo 02",
+          "category": "poleras",
+          "categoryLabel": "Poleras",
+          "description": "Diseño full color con máxima durabilidad y elasticidad",
+          "image": "assets/img/Polera_002.webp"
+        },
+        {
+          "id": 103,
+          "title": "Polera Estampada DTF - Modelo 03",
+          "category": "poleras",
+          "categoryLabel": "Poleras",
+          "description": "Estampado textil suave al tacto con colores vivos y radiantes",
+          "image": "assets/img/Polera_003.webp"
+        },
+        {
+          "id": 104,
+          "title": "Polera Estampada DTF - Modelo 04",
+          "category": "poleras",
+          "categoryLabel": "Poleras",
+          "description": "Detalles finos y fijación térmica de alta fidelidad",
+          "image": "assets/img/Polera_004.webp"
+        },
+        {
+          "id": 105,
+          "title": "Polera Estampada DTF - Modelo 05",
+          "category": "poleras",
+          "categoryLabel": "Poleras",
+          "description": "Diseño moderno personalizado en técnica DTF textil",
+          "image": "assets/img/Polera_005.webp"
+        },
+        {
+          "id": 106,
+          "title": "Polera Estampada DTF - Modelo 06",
+          "category": "poleras",
+          "categoryLabel": "Poleras",
+          "description": "Acabado elástico y resistente a múltiples lavados",
+          "image": "assets/img/Polera_006.webp"
+        },
         {
                 "id": 1,
                 "title": "Polera 'Don't Worry, Be Capy'",
@@ -3130,12 +3178,15 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && typeof parsed === 'object') {
+            const polerasImg = (parsed.products && parsed.products.poleras && parsed.products.poleras !== "assets/img/polera-blanca-capibara.jpeg")
+              ? parsed.products.poleras
+              : DEFAULT_CONFIG.products.poleras;
             return {
-              version: 2,
+              version: 3,
               hero: (typeof parsed.hero === 'string' && parsed.hero.trim()) ? parsed.hero.trim() : DEFAULT_CONFIG.hero,
               about: (typeof parsed.about === 'string' && parsed.about.trim()) ? parsed.about.trim() : DEFAULT_CONFIG.about,
-              products: { ...DEFAULT_CONFIG.products, ...(parsed.products || {}) },
-              gallery: Array.isArray(parsed.gallery) ? parsed.gallery : DEFAULT_CONFIG.gallery,
+              products: { ...DEFAULT_CONFIG.products, ...(parsed.products || {}), poleras: polerasImg },
+              gallery: Array.isArray(parsed.gallery) && parsed.gallery.length > 0 ? parsed.gallery : DEFAULT_CONFIG.gallery,
               texts: { ...DEFAULT_CONFIG.texts, ...(parsed.texts || {}) }
             };
           }
@@ -3147,7 +3198,7 @@
     }
 
     function saveSiteConfig(config) {
-      if (!config.version) config.version = 2;
+      if (!config.version) config.version = 3;
       localStorage.setItem('novaprint_site_config', JSON.stringify(config));
       activeSiteConfig = config;
       GALLERY_DATA = config.gallery;
@@ -3844,7 +3895,7 @@ document.addEventListener('DOMContentLoaded', () => {
           };
 
           const updatedConfig = {
-            version: 2,
+            version: 3,
             texts: updatedTexts,
             hero: document.getElementById('adminInput_hero').value.trim() || activeSiteConfig.hero || DEFAULT_CONFIG.hero,
             about: document.getElementById('adminInput_about').value.trim() || activeSiteConfig.about || DEFAULT_CONFIG.about,
