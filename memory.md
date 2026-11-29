@@ -68,6 +68,14 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
+- **2026-11-29 (Sincronización Total v4 y Despliegue con Invalidación de Caché Móvil):**
+  - Se identificó la causa raíz por la que el iPhone no mostraba los cambios: Mobile Safari retenía en `localStorage` la galería previa (v2) y en caché HTTP la página anterior. Al tener ítems antiguos guardados en el almacenamiento del teléfono, la galería bloqueaba las nuevas fotos.
+  - Se integraron las 45 fotos completas de poleras WebP (`Polera_001.webp` a `Polera_051.webp`) en `DEFAULT_CONFIG.gallery` (totalizando 63 trabajos reales en el catálogo).
+  - Se agregaron meta tags de `Cache-Control` (`no-cache, no-store, must-revalidate`, `Pragma: no-cache`, `Expires: 0`) en `<head>` para impedir que iOS Safari congele la versión en memoria.
+  - Se refactorizó `loadSiteConfig()` a la versión 4 con detección de galería antigua: si en el teléfono o navegador móvil no existen las nuevas poleras, actualiza de inmediato la galería y la foto de poleras a `Polera_001.webp`, conservando cualquier trabajo personalizado propio y guardando la actualización en `localStorage`.
+  - Se compiló a la versión estática `2026,11,002`, se superó `npm test` y se desplegó a GitHub Pages (`origin/main`).
+
+
 - **2026-11-29 (Sincronización de 50 Fotos de Poleras y Despliegue Móvil/GitHub):**
   - Se añadieron y subieron al repositorio GitHub (`origin/main`) 50 nuevas fotos de poleras en formato WebP (`Polera_001.webp` a `Polera_051.webp`) y la versión web-safe `assets/img/aca-tu-diseno.jpg`.
   - Se actualizó `index.html` a la versión de configuración `3`: `DEFAULT_CONFIG.version = 3`, fijando `assets/img/Polera_001.webp` como foto por defecto en el catálogo de poleras y enriqueciendo la galería con los nuevos modelos.
