@@ -45,7 +45,7 @@ console.log('Test 1 Passed: default config loaded when storage is empty');
 
 // Test 2: User saves custom designs
 const customConfig = {
-  version: 2,
+  version: DEFAULT_CONFIG.version,
   hero: "assets/img/Polera_001.webp",
   about: "assets/img/Polera_002.webp",
   products: {

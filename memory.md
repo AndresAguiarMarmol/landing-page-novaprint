@@ -68,6 +68,16 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
+- **2026-11-29 (Sincronización de Selección del PC y Eliminación de Duplicados en Galería - v5):**
+  - **Eliminación de duplicados en la galería:** Se eliminaron las 17 fotos JPEG antiguas que duplicaban los diseños de las nuevas poleras WebP. La galería queda conformada por los 41 modelos únicos de poleras seleccionados y filtrados por el usuario en el PC, más el afiche promocional oficial (42 ítems sin ninguna repetición).
+  - **Sincronización de la selección del PC:** Se integraron en la base del código y configuración estática (`DEFAULT_CONFIG`) las selecciones realizadas en el navegador del PC:
+    - Quiénes Somos (`about` / `siteAboutImg`): `assets/img/aca-tu-diseno.jpg`.
+    - Corporativos (`products.corporativos` / `prodImg_corporativos`): `assets/img/pack-familiar-navidad-blanco.jpeg`.
+    - Poleras (`products.poleras` / `prodImg_poleras`): `assets/img/Polera_001.webp`.
+  - **Migración v5 automática para dispositivos móviles:** Se configuró `loadSiteConfig()` con versión 5; si un teléfono tiene guardada una versión anterior (< 5 con fotos antiguas o duplicadas), se actualiza automáticamente a la selección oficial limpia del PC.
+  - Se incrementó el consecutivo a `2026,11,003` mediante `scripts/compile.js`, se validó `npm test` y se desplegó todo a GitHub Pages (`origin/main`).
+
+
 - **2026-11-29 (Sincronización Total v4 y Despliegue con Invalidación de Caché Móvil):**
   - Se identificó la causa raíz por la que el iPhone no mostraba los cambios: Mobile Safari retenía en `localStorage` la galería previa (v2) y en caché HTTP la página anterior. Al tener ítems antiguos guardados en el almacenamiento del teléfono, la galería bloqueaba las nuevas fotos.
   - Se integraron las 45 fotos completas de poleras WebP (`Polera_001.webp` a `Polera_051.webp`) en `DEFAULT_CONFIG.gallery` (totalizando 63 trabajos reales en el catálogo).
