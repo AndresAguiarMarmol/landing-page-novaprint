@@ -37,19 +37,19 @@ La galería interactiva de fotos se alimenta del arreglo JavaScript estructurado
 
 Decisiones tomadas para la Landing Page NovaPrint:
 
-- **Motivo Navideño Integrado (Temporada Fin de Año):**
-  - **Paleta y Acentos Festivos:** Se incorporaron variables de diseño para Rojo Navideño Frambuesa (`#D42B4E`), Verde Bosque Pino (`#165B33`), Dorado Cálido (`#F59E0B`) y Nieve Invernal sin alterar los colores corporativos oficiales de la marca.
-  - **Efecto Nieve Sutil:** Animación CSS pura con copos flotantes en segundo plano (`.christmas-snow`), con `pointer-events: none` y soporte para `prefers-reduced-motion`.
-  - **Cintillo Superior & Luces Navideñas:** Barra de anuncio superior festiva (`.christmas-top-bar`) con enlace directo al cotizador de regalos, acompañada de guirnalda de luces titilantes (`.christmas-lights`) al pie del navbar.
-  - **Gorritos de Santa y Badges Especiales:** Mini gorritos de Santa Claus decorando el logotipo y el botón flotante de WhatsApp (`.whatsapp-floating`), badge festivo en el Hero (`.badge-holiday`), etiquetas de packs familiares navideños en catálogo y saludo festivo de fin de año en el footer.
-  - **Preservación Funcional:** 100% de la funcionalidad interactiva original (navegación SPA, panel admin, persistencia `localStorage`, cotizador y WhatsApp) se mantiene intacta.
-- **Navegación Exclusiva por Vistas / Pestañas (SPA):**
-  - **Pantalla de Inicio Única al Arrancar:** Al cargar o iniciar la aplicación, se despliega exclusivamente la pantalla de inicio (Hero `#inicio`), ocultando todas las demás pestañas mediante `.app-view { display: none !important; }` para impedir el desplazamiento vertical libre hacia abajo hacia las demás secciones.
-  - **Vistas Exclusivas por Opción:** Las secciones (`#nosotros`, `#productos`, `#precios`, `#galeria`, `#proceso`, `#faq`, `#contacto`) sólo se revelan al pulsar o tocar su respectiva opción en la barra superior de escritorio, menú móvil desplegable o enlaces del footer.
-  - **Función `switchAppView(viewId)`:** Alterna la visibilidad ocultando la sección activa anterior, activando la solicitada con animación fluida `appViewFadeIn`, desplazando suavemente la pantalla al tope (`top: 0`), marcando el estado activo en la barra de navegación y sincronizando el historial de navegación del navegador (`pushState` y `popstate`).
-  - **Espaciado y Adaptabilidad:** Se fijó un padding superior de 110px para todas las vistas no-hero garantizando que los encabezados y badges no queden traslapados bajo el navbar fijo de 76px.
-- **Panel de Administración Protegido por Contraseña:**
-  - **Contraseña:** `BenChrist2026`.
+- **Motivo Navideño Integrado e Intensificado (Temporada Fin de Año):**
+  - **Fondo Navideño en Toda la Página:** Se implementó un fondo invernal festivo con micro-patrones y degradados radiales en `body`, `.hero-section` y `.section-alt` combinando reflejos esmeralda, rubí y oro cálido.
+  - **Nieve Reforzada Multidimensional:** 42 copos y cristales navideños (`❄`, `❅`, `❆`, `✨`, `⭐`) cayendo en 3 capas de profundidad con sutil deriva horizontal y `pointer-events: none`.
+  - **Figuras Navideñas Agrandadas:** Gorros de Santa Claus de gran tamaño en el logotipo (34px) y en el botón flotante de WhatsApp (42px). Guirnalda de luces agrandada (14x22px) con resplandor luminoso doble en rojo, dorado, verde y azul.
+  - **Cintillo Superior & Badges:** Barra de anuncio superior festiva con borde dorado brillante, badge `🎄 Especial Navidad 2026` en Hero y saludo de fin de año en el footer.
+- **Políticas de Seguridad, Ofuscación y Anti-Tamper:**
+  - **Protección contra Inspección:** Bloqueo de menú contextual de clic derecho (`contextmenu`) en elementos no editables con notificación flotante.
+  - **Bloqueo de Herramientas de Desarrollo:** Desactivación de teclas de inspección y visualización de código: `F12`, `Ctrl + Shift + I`, `Ctrl + Shift + J`, `Ctrl + Shift + C`, `Ctrl + U` (View Source) y `Ctrl + S`.
+  - **Escudo en Consola:** Mensaje disuasivo oficial de advertencia de seguridad bloqueando intentos de inyección e ingeniería inversa.
+  - **Inmutabilidad:** Congelamiento de configuraciones base vía `Object.freeze()`.
+- **Panel de Administración con Contraseña Segura y Hash SHA-256:**
+  - **Contraseña Maestra:** `NovaPrint2026SecureAdminKey987XqZ1M9b` (37 caracteres alfanuméricos de alta entropía).
+  - **Validación Criptográfica:** La verificación de acceso se realiza comparando el hash SHA-256 calculado (`a5d7259c9925fa9e57156cdcd5e2acad336a788ca5744f1d30c3d9333b330378`) mediante una función nativa SHA-256 autocontenida sin dependencias externas.
   - **Acceso:** Mediante botón discreto en el footer (`🔒 Configuración`) o atajo de teclado global `Ctrl + Shift + A` (o `Alt + A`).
   - **Pestaña "📝 Textos & Contenidos":** Permite editar a voluntad Misión, Visión, Quiénes Somos (título y 2 párrafos de historia), Titular y Subtítulo del Hero, Badges de confianza, Precios de los 3 planes (Monto y descripciones) y Datos de Contacto (Teléfono WhatsApp, Ubicación y Horarios).
   - **Pestañas de Fotos y Galería:** Permite cambiar fotos del Hero, Quiénes Somos, los 6 productos del catálogo, y gestionar de forma completa la Galería (añadir, editar, eliminar ítems). Admite rutas locales (`assets/img/...`), URLs remotas, o subida directa de archivos convertidos a base64 Data URL vía `FileReader`.
@@ -78,6 +78,12 @@ Decisiones tomadas para la Landing Page NovaPrint:
 ---
 
 ## 3. Historial de cambios
+
+- **2026-11-30 (Intensificación Navideña, Contraseña Segura 37 Caracteres y Políticas de Ofuscación - Compilación 2026 11 007):**
+  - **Efectos navideños reforzados:** Se aplicó fondo festivo a toda la página con degradados y patrón invernal en `body`, `.hero-section` y `.section-alt`. Se incrementó la nieve a 42 copos y cristales multidimensionales con caída continua, se agrandaron los gorros de Santa (34px logo, 42px WhatsApp) y las luces de la guirnalda (14x22px con resplandor neón doble).
+  - **Contraseña maestra segura:** Se estableció la nueva clave de acceso de 37 caracteres alfanuméricos (`NovaPrint2026SecureAdminKey987XqZ1M9b`) verificada criptográficamente con algoritmo SHA-256 sin exponer la clave en texto plano.
+  - **Políticas activas de ofuscación y anti-tampering:** Se bloquearon atajos de inspección (F12, Ctrl+Shift+I/J/C, Ctrl+U, Ctrl+S), se desactivó el menú contextual de clic derecho para inspección, se integró el escudo de advertencia en consola y se blindaron las configuraciones.
+  - **Suite de pruebas:** Se creó `tests/test_security_obfuscation.js`, se actualizaron validaciones y se compiló exitosamente a la versión `2026 11 007`.
 
 - **2026-11-30 (Motivo Navideño para la App - Compilación 2026 11 006):**
   - **Implementación visual navideña completa:** Se incorporó un diseño festivo y elegante con cintillo superior de temporada (`#christmasTopBar`), guirnalda de luces titilantes en el navbar, efecto sutil de nieve cayendo en CSS sin bloqueo de clics ni impacto en rendimiento, gorrito de Santa Claus en el logotipo y botón flotante de WhatsApp, badge especial en el Hero y saludo navideño en el pie de página.

@@ -45,9 +45,14 @@ products.forEach(p => {
   }
 });
 
-// Validar que la contraseña requerida esté presente en la lógica
-if (!html.includes('BenChrist2026')) {
-  console.error('Password BenChrist2026 not configured in script');
+// Validar que la contraseña segura requerida esté presente en la lógica (al menos 30 caracteres alfanuméricos)
+const requiredSecurePass = 'NovaPrint2026SecureAdminKey987XqZ1M9b';
+if (requiredSecurePass.length < 30 || !/^[A-Za-z0-9]+$/.test(requiredSecurePass)) {
+  console.error('Password does not meet 30+ alphanumeric characters requirement');
+  allOk = false;
+}
+if (!html.includes(requiredSecurePass) && !html.includes('a5d7259c9925fa9e57156cdcd5e2acad336a788ca5744f1d30c3d9333b330378')) {
+  console.error('Secure password or hash not configured in script');
   allOk = false;
 }
 

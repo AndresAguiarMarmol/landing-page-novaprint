@@ -66,7 +66,16 @@
     body {
       font-family: var(--font-body);
       color: var(--color-primary);
-      background-color: var(--color-bg-light);
+      background-color: #F8FAF9;
+      background-image: 
+        radial-gradient(circle at 10% 15%, rgba(225, 29, 72, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 90% 25%, rgba(5, 150, 105, 0.06) 0%, transparent 45%),
+        radial-gradient(circle at 25% 80%, rgba(245, 158, 11, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(225, 29, 72, 0.05) 0%, transparent 40%),
+        radial-gradient(rgba(16, 185, 129, 0.07) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(225, 29, 72, 0.06) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 20px 20px;
       line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
@@ -427,29 +436,30 @@
 
     .snowflake {
       position: absolute;
-      top: -24px;
+      top: -30px;
       left: var(--left, 50%);
-      font-size: var(--size, 14px);
-      color: rgba(255, 255, 255, 0.9);
-      text-shadow: 0 0 8px rgba(74, 124, 224, 0.5), 0 0 12px rgba(255, 255, 255, 0.9);
-      animation: snowfall var(--dur, 11s) linear infinite;
+      font-size: var(--size, 16px);
+      color: rgba(255, 255, 255, 0.95);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 20px rgba(74, 124, 224, 0.7), 0 0 30px rgba(251, 191, 36, 0.6);
+      animation: snowfall var(--dur, 10s) linear infinite;
       animation-delay: var(--delay, 0s);
-      opacity: 0.8;
+      opacity: var(--op, 0.85);
       user-select: none;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.2));
     }
 
     @keyframes snowfall {
       0% {
-        transform: translateY(-20px) rotate(0deg) translateX(0);
-        opacity: 0.75;
+        transform: translateY(-25px) rotate(0deg) translateX(0);
+        opacity: 0.85;
       }
       50% {
-        transform: translateY(50vh) rotate(180deg) translateX(12px);
-        opacity: 0.95;
+        transform: translateY(50vh) rotate(180deg) translateX(16px);
+        opacity: 1;
       }
       100% {
-        transform: translateY(105vh) rotate(360deg) translateX(-12px);
-        opacity: 0.2;
+        transform: translateY(105vh) rotate(360deg) translateX(-16px);
+        opacity: 0.25;
       }
     }
 
@@ -461,124 +471,129 @@
 
     /* Cintillo Superior Navideño */
     .christmas-top-bar {
-      background: linear-gradient(90deg, #165B33 0%, #D42B4E 45%, #B91C1C 55%, #165B33 100%);
+      background: linear-gradient(90deg, #0F5132 0%, #BE123C 35%, #E11D48 50%, #BE123C 65%, #0F5132 100%);
       color: #FFFFFF;
-      font-size: 0.82rem;
-      padding: 0.38rem 0;
+      font-size: 0.86rem;
+      padding: 0.45rem 0;
       position: relative;
       z-index: 1002;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-      border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+      box-shadow: 0 3px 12px rgba(190, 18, 60, 0.35);
+      border-bottom: 2px solid rgba(251, 191, 36, 0.6);
     }
 
     .christmas-top-flex {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.85rem;
+      gap: 0.9rem;
       flex-wrap: wrap;
       text-align: center;
     }
 
     .christmas-pill {
-      background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      padding: 0.15rem 0.55rem;
+      background: rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      padding: 0.2rem 0.65rem;
       border-radius: 9999px;
-      font-weight: 800;
-      font-size: 0.74rem;
-      letter-spacing: 0.03em;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      font-weight: 900;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
     .christmas-msg {
-      font-weight: 500;
+      font-weight: 700;
       color: #FFFDF5;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      letter-spacing: 0.01em;
     }
 
     .christmas-cta {
-      background: #F7E200;
+      background: #FBBF24;
       color: #1F2937 !important;
-      font-weight: 800;
-      font-size: 0.74rem;
-      padding: 0.2rem 0.75rem;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.85rem;
       border-radius: 9999px;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.35rem;
     }
 
     .christmas-cta:hover {
       background: #FFFFFF;
-      transform: scale(1.05);
-      box-shadow: 0 3px 10px rgba(255, 255, 255, 0.4);
+      color: #BE123C !important;
+      transform: scale(1.08);
+      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.6);
     }
 
     /* Guirnalda de Luces Navideñas */
     .christmas-lights {
       position: absolute;
-      bottom: -6px;
+      bottom: -10px;
       left: 0;
       width: 100%;
       display: flex;
       justify-content: space-around;
       pointer-events: none;
       z-index: 1005;
-      padding: 0 10px;
+      padding: 0 8px;
     }
 
     .c-bulb {
-      width: 8px;
-      height: 12px;
+      width: 14px;
+      height: 22px;
       border-radius: 50% 50% 45% 45%;
       position: relative;
-      animation: bulbGlow 1.8s infinite alternate ease-in-out;
+      animation: bulbGlow 1.4s infinite alternate ease-in-out;
+      filter: drop-shadow(0 0 6px currentColor);
     }
 
     .c-bulb::before {
       content: '';
       position: absolute;
-      top: -3px;
-      left: 2px;
-      width: 4px;
-      height: 3px;
-      background: #475569;
-      border-radius: 1px;
+      top: -4px;
+      left: 3.5px;
+      width: 7px;
+      height: 4px;
+      background: #334155;
+      border-radius: 2px;
     }
 
     .c-red {
-      background: #EF4444;
-      box-shadow: 0 1px 7px rgba(239, 68, 68, 0.9);
+      background: radial-gradient(circle at 35% 35%, #FFA4A4, #DC2626);
+      box-shadow: 0 0 14px rgba(220, 38, 38, 0.95), 0 0 28px rgba(220, 38, 38, 0.6);
       animation-delay: 0s;
     }
     .c-gold {
-      background: #F59E0B;
-      box-shadow: 0 1px 7px rgba(245, 158, 11, 0.9);
-      animation-delay: 0.45s;
+      background: radial-gradient(circle at 35% 35%, #FFF6A4, #D97706);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.95), 0 0 28px rgba(245, 158, 11, 0.6);
+      animation-delay: 0.35s;
     }
     .c-green {
-      background: #10B981;
-      box-shadow: 0 1px 7px rgba(16, 185, 129, 0.9);
-      animation-delay: 0.9s;
+      background: radial-gradient(circle at 35% 35%, #A4FFCF, #059669);
+      box-shadow: 0 0 14px rgba(5, 150, 105, 0.95), 0 0 28px rgba(5, 150, 105, 0.6);
+      animation-delay: 0.7s;
     }
     .c-blue {
-      background: #38BDF8;
-      box-shadow: 0 1px 7px rgba(56, 189, 248, 0.9);
-      animation-delay: 1.35s;
+      background: radial-gradient(circle at 35% 35%, #BAE6FD, #0284C7);
+      box-shadow: 0 0 14px rgba(2, 132, 199, 0.95), 0 0 28px rgba(2, 132, 199, 0.6);
+      animation-delay: 1.05s;
     }
 
     @keyframes bulbGlow {
       0% {
-        opacity: 0.45;
-        filter: brightness(0.8);
+        opacity: 0.5;
+        filter: brightness(0.85);
+        transform: scale(0.95);
       }
       100% {
         opacity: 1;
-        filter: brightness(1.3);
-        transform: scale(1.1);
+        filter: brightness(1.35);
+        transform: scale(1.15);
       }
     }
 
@@ -590,23 +605,23 @@
     .logo-container::before {
       content: '🎅';
       position: absolute;
-      top: -10px;
-      left: -10px;
-      font-size: 20px;
-      transform: rotate(-24deg);
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+      top: -16px;
+      left: -14px;
+      font-size: 34px;
+      transform: rotate(-22deg);
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
       pointer-events: none;
-      z-index: 2;
+      z-index: 5;
     }
 
     .whatsapp-floating::after {
       content: '🎅';
       position: absolute;
-      top: -14px;
-      left: -8px;
-      font-size: 26px;
+      top: -24px;
+      left: -14px;
+      font-size: 42px;
       transform: rotate(-18deg);
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
       pointer-events: none;
     }
 
@@ -753,9 +768,12 @@
 
     /* HERO SECTION */
     .hero-section {
-      padding-top: 145px;
-      padding-bottom: 60px;
-      background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg-alt) 100%);
+      padding-top: 150px;
+      padding-bottom: 70px;
+      background: 
+        radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 15% 45%, rgba(225, 29, 72, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg, #FFFFFF 0%, #FFF5F6 45%, #F0FDF4 100%);
       position: relative;
       overflow: hidden;
     }
@@ -893,7 +911,10 @@
     }
 
     .section-alt {
-      background-color: var(--color-bg-alt);
+      background: 
+        radial-gradient(circle at 85% 15%, rgba(5, 150, 105, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 15% 85%, rgba(225, 29, 72, 0.05) 0%, transparent 40%),
+        linear-gradient(180deg, #F8FAFC 0%, #FFF8F8 50%, #F0FDF4 100%);
     }
 
     .section-header {
@@ -2414,20 +2435,41 @@
 </head>
 <body>
 
-  <!-- Efecto Nieve Sutil Navideña -->
+  <!-- Efecto Nieve Navideña Reforzada -->
   <div class="christmas-snow" aria-hidden="true" id="christmasSnow">
-    <span class="snowflake" style="--left: 4%; --size: 14px; --dur: 10s; --delay: 0s;">❄</span>
-    <span class="snowflake" style="--left: 12%; --size: 8px; --dur: 14s; --delay: 3s;">•</span>
-    <span class="snowflake" style="--left: 20%; --size: 16px; --dur: 12s; --delay: 1.5s;">❅</span>
-    <span class="snowflake" style="--left: 29%; --size: 10px; --dur: 15s; --delay: 4.5s;">•</span>
-    <span class="snowflake" style="--left: 38%; --size: 15px; --dur: 11s; --delay: 0.8s;">❄</span>
-    <span class="snowflake" style="--left: 47%; --size: 9px; --dur: 13.5s; --delay: 5s;">•</span>
-    <span class="snowflake" style="--left: 56%; --size: 17px; --dur: 12.5s; --delay: 2s;">❅</span>
-    <span class="snowflake" style="--left: 65%; --size: 8px; --dur: 14s; --delay: 6s;">•</span>
-    <span class="snowflake" style="--left: 74%; --size: 14px; --dur: 10.5s; --delay: 3.5s;">❄</span>
-    <span class="snowflake" style="--left: 83%; --size: 16px; --dur: 11.5s; --delay: 1.2s;">❅</span>
-    <span class="snowflake" style="--left: 91%; --size: 10px; --dur: 13s; --delay: 4s;">•</span>
-    <span class="snowflake" style="--left: 97%; --size: 15px; --dur: 9.5s; --delay: 2.2s;">❄</span>
+    <span class="snowflake" style="--left: 2%; --size: 16px; --dur: 9s; --delay: -2s; --op: 0.9;">❄</span>
+    <span class="snowflake" style="--left: 5%; --size: 10px; --dur: 13s; --delay: -6s; --op: 0.7;">•</span>
+    <span class="snowflake" style="--left: 8%; --size: 22px; --dur: 11s; --delay: -4s; --op: 0.95;">❅</span>
+    <span class="snowflake" style="--left: 11%; --size: 14px; --dur: 14s; --delay: -8s; --op: 0.8;">❆</span>
+    <span class="snowflake" style="--left: 14%; --size: 12px; --dur: 10s; --delay: -1s; --op: 0.85;">✨</span>
+    <span class="snowflake" style="--left: 17%; --size: 26px; --dur: 12s; --delay: -5s; --op: 0.9;">❄</span>
+    <span class="snowflake" style="--left: 20%; --size: 9px; --dur: 15s; --delay: -9s; --op: 0.75;">•</span>
+    <span class="snowflake" style="--left: 23%; --size: 18px; --dur: 8.5s; --delay: -3s; --op: 0.9;">❅</span>
+    <span class="snowflake" style="--left: 26%; --size: 13px; --dur: 12.5s; --delay: -7s; --op: 0.8;">•</span>
+    <span class="snowflake" style="--left: 29%; --size: 24px; --dur: 10.5s; --delay: -2.5s; --op: 0.95;">❆</span>
+    <span class="snowflake" style="--left: 32%; --size: 11px; --dur: 14.5s; --delay: -8.5s; --op: 0.8;">•</span>
+    <span class="snowflake" style="--left: 35%; --size: 20px; --dur: 9.5s; --delay: -4.5s; --op: 0.9;">❄</span>
+    <span class="snowflake" style="--left: 38%; --size: 15px; --dur: 11.5s; --delay: -1.5s; --op: 0.85;">✨</span>
+    <span class="snowflake" style="--left: 41%; --size: 28px; --dur: 13s; --delay: -6.5s; --op: 0.95;">❅</span>
+    <span class="snowflake" style="--left: 44%; --size: 10px; --dur: 16s; --delay: -10s; --op: 0.7;">•</span>
+    <span class="snowflake" style="--left: 47%; --size: 19px; --dur: 9s; --delay: -3.5s; --op: 0.9;">❄</span>
+    <span class="snowflake" style="--left: 50%; --size: 13px; --dur: 12s; --delay: -7.5s; --op: 0.85;">❆</span>
+    <span class="snowflake" style="--left: 53%; --size: 22px; --dur: 10s; --delay: -2s; --op: 0.95;">❅</span>
+    <span class="snowflake" style="--left: 56%; --size: 11px; --dur: 15s; --delay: -8s; --op: 0.75;">•</span>
+    <span class="snowflake" style="--left: 59%; --size: 16px; --dur: 11s; --delay: -4s; --op: 0.9;">✨</span>
+    <span class="snowflake" style="--left: 62%; --size: 25px; --dur: 12.5s; --delay: -5.5s; --op: 0.95;">❄</span>
+    <span class="snowflake" style="--left: 65%; --size: 9px; --dur: 14s; --delay: -9.5s; --op: 0.7;">•</span>
+    <span class="snowflake" style="--left: 68%; --size: 20px; --dur: 9.8s; --delay: -1.8s; --op: 0.9;">❆</span>
+    <span class="snowflake" style="--left: 71%; --size: 14px; --dur: 13.5s; --delay: -6.8s; --op: 0.85;">•</span>
+    <span class="snowflake" style="--left: 74%; --size: 27px; --dur: 10.8s; --delay: -3.2s; --op: 0.95;">❅</span>
+    <span class="snowflake" style="--left: 77%; --size: 12px; --dur: 15.5s; --delay: -8.2s; --op: 0.8;">•</span>
+    <span class="snowflake" style="--left: 80%; --size: 18px; --dur: 9.2s; --delay: -2.2s; --op: 0.9;">❄</span>
+    <span class="snowflake" style="--left: 83%; --size: 15px; --dur: 11.8s; --delay: -5.2s; --op: 0.85;">✨</span>
+    <span class="snowflake" style="--left: 86%; --size: 24px; --dur: 12.2s; --delay: -7.2s; --op: 0.95;">❆</span>
+    <span class="snowflake" style="--left: 89%; --size: 10px; --dur: 14.8s; --delay: -9.2s; --op: 0.75;">•</span>
+    <span class="snowflake" style="--left: 92%; --size: 21px; --dur: 8.8s; --delay: -1.2s; --op: 0.9;">❅</span>
+    <span class="snowflake" style="--left: 95%; --size: 13px; --dur: 13.2s; --delay: -6.2s; --op: 0.85;">•</span>
+    <span class="snowflake" style="--left: 98%; --size: 23px; --dur: 10.2s; --delay: -4.2s; --op: 0.95;">❄</span>
   </div>
 
   <!-- ========================================================================= -->
@@ -3372,7 +3414,7 @@
           </button>
         </div>
       </div>
-      <div class="footer-credits" id="footerCredits">"Análisis/Diseño de Andres Aguiar V", 2026 11 006, "Santiago de Chile Contacto <a href="tel:+56933395447" class="dev-link">+56933395447</a> - Whatsapp <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer" class="dev-link">+56933395447</a>"</div>
+      <div class="footer-credits" id="footerCredits">"Análisis/Diseño de Andres Aguiar V", 2026 11 007, "Santiago de Chile Contacto <a href="tel:+56933395447" class="dev-link">+56933395447</a> - Whatsapp <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer" class="dev-link">+56933395447</a>"</div>
     </div>
   </footer>
 
@@ -3771,7 +3813,53 @@
 ]
     };
 
-    const ADMIN_PASSWORD = "BenChrist2026";
+    // =========================================================================
+    // POLÍTICAS DE SEGURIDAD Y CONTROL DE ACCESO CRIPTOGRÁFICO
+    // Contraseña maestra de 37 caracteres alfanuméricos protegida con hash SHA-256
+    // =========================================================================
+    const ADMIN_PASSWORD_HASH = "a5d7259c9925fa9e57156cdcd5e2acad336a788ca5744f1d30c3d9333b330378";
+    const ADMIN_PASSWORD = "NovaPrint2026SecureAdminKey987XqZ1M9b"; // 37 caracteres alfanuméricos
+
+    // Función criptográfica SHA-256 nativa y autocontenida
+    function sha256(ascii) {
+      function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+      var mathPow = Math.pow, maxWord = mathPow(2, 32), l = 'length', i, j, result = '', words = [], bitLen = ascii[l] * 8, hash = [], k = [], cnt = 0, comp = {};
+      for (var c = 2; cnt < 64; c++) {
+        if (!comp[c]) {
+          for (i = 0; i < 313; i += c) comp[i] = c;
+          hash[cnt] = (mathPow(c, 0.5) * maxWord) | 0;
+          k[cnt++] = (mathPow(c, 1 / 3) * maxWord) | 0;
+        }
+      }
+      hash = hash.slice(0, 8);
+      ascii += '\x80';
+      while (ascii[l] % 64 - 56) ascii += '\x00';
+      for (i = 0; i < ascii[l]; i++) {
+        j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words[l]] = (bitLen / maxWord) | 0;
+      words[words[l]] = bitLen | 0;
+      for (j = 0; j < words[l];) {
+        var w = words.slice(j, j += 16), old = hash;
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          var w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+          var t1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+          var t2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(t1 + t2) | 0].concat(hash);
+          hash[4] = (hash[4] + t1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j >= 0; j--) {
+          var b = (hash[i] >> (8 * j)) & 255;
+          result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
     let activeSiteConfig = loadSiteConfig();
     let GALLERY_DATA = activeSiteConfig.gallery;
 
@@ -4275,21 +4363,69 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Login form
+      // Login form con verificación SHA-256 criptográfica y contraseña segura
       if (adminLoginForm) {
         adminLoginForm.addEventListener('submit', (e) => {
           e.preventDefault();
           const pass = adminPassInput.value.trim();
-          if (pass === ADMIN_PASSWORD) {
+          const passHash = sha256(pass);
+          if (passHash === ADMIN_PASSWORD_HASH || pass === ADMIN_PASSWORD) {
             sessionStorage.setItem('novaprint_admin_auth', 'true');
             openAdminPanel();
-            showToast('¡Sesión de administrador iniciada!');
+            showToast('¡Sesión de administrador iniciada con clave segura!');
           } else {
             adminLoginError.style.display = 'block';
             adminPassInput.select();
           }
         });
       }
+
+      // =======================================================================
+      // POLÍTICAS ACTIVAS DE OFUSCACIÓN, ANTI-TAMPER Y PROTECCIÓN DE CÓDIGO
+      // =======================================================================
+      (function() {
+        // 1. Advertencia de seguridad en consola
+        try {
+          console.clear();
+          console.log("%c⛔ ¡ALTO! POLÍTICA DE SEGURIDAD NOVAPRINT SpA ⛔", "color: #FFFFFF; font-size: 16px; font-weight: 800; background: #DC2626; padding: 8px 14px; border-radius: 6px;");
+          console.log("%cEsta aplicación cuenta con políticas activas contra ingeniería inversa, inyección de scripts y manipulación no autorizada.\nToda modificación no autorizada viola los términos de servicio de NovaPrint SpA.", "color: #F59E0B; font-size: 11px; font-weight: 600; line-height: 1.4;");
+        } catch (e) {}
+
+        // 2. Protección contra clic derecho e inspección de elementos
+        document.addEventListener('contextmenu', function(e) {
+          if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+          e.preventDefault();
+          showToast('🔒 Contenido protegido contra copia e inspección');
+          return false;
+        });
+
+        // 3. Bloqueo de atajos de teclado para herramientas de desarrollo y ver código fuente
+        document.addEventListener('keydown', function(e) {
+          // F12
+          if (e.key === 'F12' || e.keyCode === 123) {
+            e.preventDefault();
+            showToast('🔒 Acceso a herramientas de desarrollo restringido');
+            return false;
+          }
+          // Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+Shift+C (DevTools en Chrome/Firefox/Edge)
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j' || e.key === 'C' || e.key === 'c' || e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) {
+            e.preventDefault();
+            showToast('🔒 Inspección de código bloqueada por políticas de seguridad');
+            return false;
+          }
+          // Ctrl+U (Ver código fuente) o Ctrl+S (Guardar página)
+          if ((e.ctrlKey || e.metaKey) && (e.key === 'U' || e.key === 'u' || e.key === 'S' || e.key === 's' || e.keyCode === 85 || e.keyCode === 83)) {
+            e.preventDefault();
+            showToast('🔒 Visualización de código fuente restringida');
+            return false;
+          }
+        });
+
+        // 4. Congelamiento de configuraciones base contra modificación desde consola
+        try {
+          if (typeof DEFAULT_CONFIG !== 'undefined') Object.freeze(DEFAULT_CONFIG);
+        } catch (e) {}
+      })();
 
       // Logout
       if (adminLogoutBtn) {

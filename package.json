@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/compile.js",
     "compile": "node scripts/compile.js --next",
-    "test": "node tests/validate_landing.js && node tests/test_persistence.js && node tests/test_tab_navigation.js && node tests/test_christmas_theme.js"
+    "test": "node tests/validate_landing.js && node tests/test_persistence.js && node tests/test_tab_navigation.js && node tests/test_christmas_theme.js && node tests/test_security_obfuscation.js"
   },
   "keywords": [
     "novaprint",
