@@ -37,6 +37,12 @@ La galería interactiva de fotos se alimenta del arreglo JavaScript estructurado
 
 Decisiones tomadas para la Landing Page NovaPrint:
 
+- **Motivo Navideño Integrado (Temporada Fin de Año):**
+  - **Paleta y Acentos Festivos:** Se incorporaron variables de diseño para Rojo Navideño Frambuesa (`#D42B4E`), Verde Bosque Pino (`#165B33`), Dorado Cálido (`#F59E0B`) y Nieve Invernal sin alterar los colores corporativos oficiales de la marca.
+  - **Efecto Nieve Sutil:** Animación CSS pura con copos flotantes en segundo plano (`.christmas-snow`), con `pointer-events: none` y soporte para `prefers-reduced-motion`.
+  - **Cintillo Superior & Luces Navideñas:** Barra de anuncio superior festiva (`.christmas-top-bar`) con enlace directo al cotizador de regalos, acompañada de guirnalda de luces titilantes (`.christmas-lights`) al pie del navbar.
+  - **Gorritos de Santa y Badges Especiales:** Mini gorritos de Santa Claus decorando el logotipo y el botón flotante de WhatsApp (`.whatsapp-floating`), badge festivo en el Hero (`.badge-holiday`), etiquetas de packs familiares navideños en catálogo y saludo festivo de fin de año en el footer.
+  - **Preservación Funcional:** 100% de la funcionalidad interactiva original (navegación SPA, panel admin, persistencia `localStorage`, cotizador y WhatsApp) se mantiene intacta.
 - **Navegación Exclusiva por Vistas / Pestañas (SPA):**
   - **Pantalla de Inicio Única al Arrancar:** Al cargar o iniciar la aplicación, se despliega exclusivamente la pantalla de inicio (Hero `#inicio`), ocultando todas las demás pestañas mediante `.app-view { display: none !important; }` para impedir el desplazamiento vertical libre hacia abajo hacia las demás secciones.
   - **Vistas Exclusivas por Opción:** Las secciones (`#nosotros`, `#productos`, `#precios`, `#galeria`, `#proceso`, `#faq`, `#contacto`) sólo se revelan al pulsar o tocar su respectiva opción en la barra superior de escritorio, menú móvil desplegable o enlaces del footer.
@@ -72,6 +78,11 @@ Decisiones tomadas para la Landing Page NovaPrint:
 ---
 
 ## 3. Historial de cambios
+
+- **2026-11-30 (Motivo Navideño para la App - Compilación 2026 11 006):**
+  - **Implementación visual navideña completa:** Se incorporó un diseño festivo y elegante con cintillo superior de temporada (`#christmasTopBar`), guirnalda de luces titilantes en el navbar, efecto sutil de nieve cayendo en CSS sin bloqueo de clics ni impacto en rendimiento, gorrito de Santa Claus en el logotipo y botón flotante de WhatsApp, badge especial en el Hero y saludo navideño en el pie de página.
+  - **Destacado en catálogo y precios:** Se identificó el pack familiar navideño en el catálogo de productos y se destacó la opción de regalos de fin de año en la tarjeta de packs personalizados.
+  - **Suite de pruebas:** Se creó `tests/test_christmas_theme.js` integrado en `npm test`, superando al 100% las 4 suites de pruebas automatizadas, y se compiló a la versión consecutiva `2026 11 006`.
 
 - **2026-11-29 (Navegación Exclusiva por Vistas / Pestañas al Arrancar - Compilación 2026 11 005):**
   - **Arranque en pantalla de inicio exclusiva:** Al cargar la app, se muestra única y exclusivamente la pantalla de portada (`#inicio`), bloqueando el desplazamiento hacia abajo hacia las demás secciones.

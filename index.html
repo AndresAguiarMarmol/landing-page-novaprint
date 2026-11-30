@@ -50,6 +50,10 @@
       --font-body: 'Inter', sans-serif;
       --whatsapp-green: #25D366;
       --whatsapp-dark: #1EBE5D;
+      --color-christmas-red: #D42B4E;
+      --color-christmas-green: #165B33;
+      --color-christmas-gold: #F59E0B;
+      --header-total-height: 108px;
     }
 
     /* RESET & BASE */
@@ -319,10 +323,10 @@
     /* MENÚ MÓVIL OVERLAY */
     .mobile-menu {
       position: fixed;
-      top: 76px;
+      top: var(--header-total-height, 108px);
       left: 0;
       width: 100%;
-      height: calc(100vh - 76px);
+      height: calc(100vh - var(--header-total-height, 108px));
       background-color: #FFFFFF;
       display: flex;
       flex-direction: column;
@@ -391,7 +395,7 @@
     }
 
     .app-view:not(.hero-section) {
-      padding-top: 110px;
+      padding-top: 130px;
       min-height: calc(100vh - 200px);
     }
 
@@ -406,9 +410,350 @@
       }
     }
 
+    /* ========================================================================= */
+    /* MOTIVO NAVIDEÑO — TEMPORADA NAVIDAD NOVAPRINT                            */
+    /* ========================================================================= */
+    /* Efecto Nieve Suave y Ligero */
+    .christmas-snow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 997;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      left: var(--left, 50%);
+      font-size: var(--size, 14px);
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 0 8px rgba(74, 124, 224, 0.5), 0 0 12px rgba(255, 255, 255, 0.9);
+      animation: snowfall var(--dur, 11s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: 0.8;
+      user-select: none;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translateY(-20px) rotate(0deg) translateX(0);
+        opacity: 0.75;
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg) translateX(12px);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg) translateX(-12px);
+        opacity: 0.2;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .christmas-snow {
+        display: none !important;
+      }
+    }
+
+    /* Cintillo Superior Navideño */
+    .christmas-top-bar {
+      background: linear-gradient(90deg, #165B33 0%, #D42B4E 45%, #B91C1C 55%, #165B33 100%);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      padding: 0.38rem 0;
+      position: relative;
+      z-index: 1002;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+    }
+
+    .christmas-top-flex {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .christmas-pill {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      font-weight: 800;
+      font-size: 0.74rem;
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    }
+
+    .christmas-msg {
+      font-weight: 500;
+      color: #FFFDF5;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    .christmas-cta {
+      background: #F7E200;
+      color: #1F2937 !important;
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .christmas-cta:hover {
+      background: #FFFFFF;
+      transform: scale(1.05);
+      box-shadow: 0 3px 10px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Guirnalda de Luces Navideñas */
+    .christmas-lights {
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      pointer-events: none;
+      z-index: 1005;
+      padding: 0 10px;
+    }
+
+    .c-bulb {
+      width: 8px;
+      height: 12px;
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+      animation: bulbGlow 1.8s infinite alternate ease-in-out;
+    }
+
+    .c-bulb::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 2px;
+      width: 4px;
+      height: 3px;
+      background: #475569;
+      border-radius: 1px;
+    }
+
+    .c-red {
+      background: #EF4444;
+      box-shadow: 0 1px 7px rgba(239, 68, 68, 0.9);
+      animation-delay: 0s;
+    }
+    .c-gold {
+      background: #F59E0B;
+      box-shadow: 0 1px 7px rgba(245, 158, 11, 0.9);
+      animation-delay: 0.45s;
+    }
+    .c-green {
+      background: #10B981;
+      box-shadow: 0 1px 7px rgba(16, 185, 129, 0.9);
+      animation-delay: 0.9s;
+    }
+    .c-blue {
+      background: #38BDF8;
+      box-shadow: 0 1px 7px rgba(56, 189, 248, 0.9);
+      animation-delay: 1.35s;
+    }
+
+    @keyframes bulbGlow {
+      0% {
+        opacity: 0.45;
+        filter: brightness(0.8);
+      }
+      100% {
+        opacity: 1;
+        filter: brightness(1.3);
+        transform: scale(1.1);
+      }
+    }
+
+    /* Gorrito de Santa en Logo y WhatsApp */
+    .logo-container {
+      position: relative;
+    }
+
+    .logo-container::before {
+      content: '🎅';
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      font-size: 20px;
+      transform: rotate(-24deg);
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .whatsapp-floating::after {
+      content: '🎅';
+      position: absolute;
+      top: -14px;
+      left: -8px;
+      font-size: 26px;
+      transform: rotate(-18deg);
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+      pointer-events: none;
+    }
+
+    /* Badge Navideño en Hero */
+    .badge-holiday {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(135deg, #FFE4E6 0%, #FEF3C7 100%);
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 8px rgba(212, 43, 78, 0.15);
+      animation: holidayPulse 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes holidayPulse {
+      0% {
+        box-shadow: 0 2px 8px rgba(212, 43, 78, 0.15);
+      }
+      100% {
+        box-shadow: 0 3px 12px rgba(212, 43, 78, 0.35);
+      }
+    }
+
+    /* Pill Navideño en Catálogo */
+    .product-pill-holiday {
+      background: linear-gradient(135deg, #165B33 0%, #0F766E 100%) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 2px 8px rgba(22, 91, 51, 0.35) !important;
+    }
+
+    /* Listón Navideño en Precios y Packs */
+    .pricing-holiday-ribbon {
+      background: linear-gradient(90deg, #D42B4E 0%, #B91C1C 100%);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      margin-bottom: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      box-shadow: 0 2px 8px rgba(212, 43, 78, 0.25);
+    }
+
+    /* Saludo Navideño en Footer */
+    .footer-holiday-box {
+      margin-bottom: 2.5rem;
+      padding: 1.25rem 1.75rem;
+      background: linear-gradient(135deg, rgba(22, 91, 51, 0.15) 0%, rgba(212, 43, 78, 0.15) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-holiday-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #165B33, #F59E0B, #D42B4E, #165B33);
+    }
+
+    .footer-holiday-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      text-align: center;
+    }
+
+    .footer-holiday-icon {
+      font-size: 2.2rem;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+
+    .footer-holiday-title {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-holiday-desc {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .christmas-top-bar {
+        padding: 0.25rem 0;
+        font-size: 0.72rem;
+      }
+      .christmas-top-flex {
+        gap: 0.35rem;
+      }
+      .christmas-msg {
+        display: -webkit-box;
+        -webkit-line-clamp: 1;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 0.7rem;
+      }
+      .christmas-pill {
+        font-size: 0.65rem;
+        padding: 0.08rem 0.35rem;
+      }
+      .christmas-cta {
+        font-size: 0.65rem;
+        padding: 0.12rem 0.45rem;
+      }
+      .footer-holiday-content {
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .footer-holiday-icon {
+        font-size: 1.7rem;
+      }
+      .footer-holiday-title {
+        font-size: 1.02rem;
+      }
+      .logo-container::before {
+        font-size: 17px;
+        top: -8px;
+        left: -8px;
+      }
+    }
+
     /* HERO SECTION */
     .hero-section {
-      padding-top: 130px;
+      padding-top: 145px;
       padding-bottom: 60px;
       background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg-alt) 100%);
       position: relative;
@@ -2069,10 +2414,35 @@
 </head>
 <body>
 
+  <!-- Efecto Nieve Sutil Navideña -->
+  <div class="christmas-snow" aria-hidden="true" id="christmasSnow">
+    <span class="snowflake" style="--left: 4%; --size: 14px; --dur: 10s; --delay: 0s;">❄</span>
+    <span class="snowflake" style="--left: 12%; --size: 8px; --dur: 14s; --delay: 3s;">•</span>
+    <span class="snowflake" style="--left: 20%; --size: 16px; --dur: 12s; --delay: 1.5s;">❅</span>
+    <span class="snowflake" style="--left: 29%; --size: 10px; --dur: 15s; --delay: 4.5s;">•</span>
+    <span class="snowflake" style="--left: 38%; --size: 15px; --dur: 11s; --delay: 0.8s;">❄</span>
+    <span class="snowflake" style="--left: 47%; --size: 9px; --dur: 13.5s; --delay: 5s;">•</span>
+    <span class="snowflake" style="--left: 56%; --size: 17px; --dur: 12.5s; --delay: 2s;">❅</span>
+    <span class="snowflake" style="--left: 65%; --size: 8px; --dur: 14s; --delay: 6s;">•</span>
+    <span class="snowflake" style="--left: 74%; --size: 14px; --dur: 10.5s; --delay: 3.5s;">❄</span>
+    <span class="snowflake" style="--left: 83%; --size: 16px; --dur: 11.5s; --delay: 1.2s;">❅</span>
+    <span class="snowflake" style="--left: 91%; --size: 10px; --dur: 13s; --delay: 4s;">•</span>
+    <span class="snowflake" style="--left: 97%; --size: 15px; --dur: 9.5s; --delay: 2.2s;">❄</span>
+  </div>
+
   <!-- ========================================================================= -->
   <!-- 1. BARRA DE NAVEGACIÓN FIJA (NAVBAR)                                     -->
   <!-- ========================================================================= -->
   <header class="header-nav" id="navbar">
+    <!-- Cintillo Superior Navideño -->
+    <div class="christmas-top-bar" id="christmasTopBar">
+      <div class="container christmas-top-flex">
+        <span class="christmas-pill">🎄 Temporada Navideña</span>
+        <span class="christmas-msg">¡Estampa tus regalos, poleras familiares y packs corporativos de fin de año! 🎅✨</span>
+        <a href="#contacto" class="christmas-cta">Cotizar Regalo Navideño 🎁</a>
+      </div>
+    </div>
+
     <div class="container header-container">
       <a href="#inicio" class="logo-container">
         <img src="assets/img/logo-novaprint.jpg" alt="Logotipo NovaPrint Chile" class="logo-img" onerror="this.src='Logotipo Novaprint.JPG';">
@@ -2108,6 +2478,30 @@
         </button>
       </div>
     </div>
+
+    <!-- Guirnalda de Luces Navideñas -->
+    <div class="christmas-lights" aria-hidden="true">
+      <span class="c-bulb c-red"></span>
+      <span class="c-bulb c-gold"></span>
+      <span class="c-bulb c-green"></span>
+      <span class="c-bulb c-blue"></span>
+      <span class="c-bulb c-red"></span>
+      <span class="c-bulb c-gold"></span>
+      <span class="c-bulb c-green"></span>
+      <span class="c-bulb c-blue"></span>
+      <span class="c-bulb c-red"></span>
+      <span class="c-bulb c-gold"></span>
+      <span class="c-bulb c-green"></span>
+      <span class="c-bulb c-blue"></span>
+      <span class="c-bulb c-red"></span>
+      <span class="c-bulb c-gold"></span>
+      <span class="c-bulb c-green"></span>
+      <span class="c-bulb c-blue"></span>
+      <span class="c-bulb c-red"></span>
+      <span class="c-bulb c-gold"></span>
+      <span class="c-bulb c-green"></span>
+      <span class="c-bulb c-blue"></span>
+    </div>
   </header>
 
   <!-- Menú Desplegable Móvil -->
@@ -2138,6 +2532,7 @@
       <div class="hero-grid">
         <div class="hero-content">
           <div class="hero-pretitle">
+            <span class="badge-holiday">🎄 Especial Navidad 2026</span>
             <span class="badge-accent">Taller Textil en Santiago</span>
             <span class="badge-secondary">DTF Textil & Vinil Textil</span>
           </div>
@@ -2383,7 +2778,7 @@
         <!-- 6. Pedidos Corporativos -->
         <article class="product-card">
           <div class="product-img-wrap">
-            <span class="product-pill">Empresas & Eventos</span>
+            <span class="product-pill product-pill-holiday">🎄 Pack Navideño & Empresas</span>
             <img id="prodImg_corporativos" src="assets/img/pack-familiar-navidad-blanco.jpeg" alt="Pedidos corporativos y uniformes estampados" class="product-img" loading="lazy">
           </div>
           <div class="product-body">
@@ -2506,6 +2901,7 @@
         <!-- 3. Packs Personalizados -->
         <div class="pricing-card">
           <div class="pricing-header">
+            <div class="pricing-holiday-ribbon">🎄 Regalos Navideños & Packs</div>
             <h3 class="pricing-plan-name">Packs Personalizados</h3>
             <p class="pricing-plan-desc" id="textPricePackDesc">Combos armados de Poleras + Polerones / Gorras / Bolsas.</p>
             <div class="pricing-price-box">
@@ -2953,6 +3349,18 @@
         </div>
       </div>
 
+      <!-- Saludo Festivo Navideño -->
+      <div class="footer-holiday-box">
+        <div class="footer-holiday-content">
+          <span class="footer-holiday-icon">🎄</span>
+          <div>
+            <div class="footer-holiday-title">¡NovaPrint les desea una Feliz Navidad y un Próspero Año Nuevo!</div>
+            <p class="footer-holiday-desc">Agradecemos a todos nuestros clientes en Santiago y regiones por confiar en nosotros este 2026 para sus poleras, uniformes y regalos especiales.</p>
+          </div>
+          <span class="footer-holiday-icon">🎁</span>
+        </div>
+      </div>
+
       <div class="footer-bottom">
         <div>
           © 2026 NovaPrint SpA. Todos los derechos reservados.
@@ -2964,7 +3372,7 @@
           </button>
         </div>
       </div>
-      <div class="footer-credits" id="footerCredits">"Análisis/Diseño de Andres Aguiar V", 2026 11 005, "Santiago de Chile Contacto <a href="tel:+56933395447" class="dev-link">+56933395447</a> - Whatsapp <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer" class="dev-link">+56933395447</a>"</div>
+      <div class="footer-credits" id="footerCredits">"Análisis/Diseño de Andres Aguiar V", 2026 11 006, "Santiago de Chile Contacto <a href="tel:+56933395447" class="dev-link">+56933395447</a> - Whatsapp <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer" class="dev-link">+56933395447</a>"</div>
     </div>
   </footer>
 
