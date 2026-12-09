@@ -84,6 +84,10 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
+- **2026-12-09 (Publicación Oficial de Configuración del PC a GitHub / WhatsApp - Compilación 2026 12 009):**
+  - **Integración de `site-config.json` exportado del PC:** Se incorporaron los cambios locales del administrador a la publicación oficial de GitHub Pages: precios actualizados (Polera al Detalle `$9000`, Poleras por Mayor `$8000` tanto en `site-config.json` como en los enlaces prellenados de WhatsApp y fallback HTML), textos actualizados y galería depurada de 42 a 37 modelos.
+  - **Compilación y validación:** Se ejecutó `npm run build` (compilación `2026 12 009`), se verificaron al 100% las 6 suites de pruebas en `npm test` y se publicó en `origin/main` para sincronización inmediata en WhatsApp y dispositivos móviles.
+
 - **2026-12-09 (Sincronización PC vs WhatsApp / Móviles, Anti-Caché WebView y Open Graph - Compilación 2026 12 008):**
   - **Corrección de metadatos Open Graph para WhatsApp:** Se actualizaron `og:image`, `og:image:secure_url` y `twitter:image` a URLs absolutas HTTPS (`https://andresaguiarmarmol.github.io/landing-page-novaprint/assets/img/logo-novaprint.jpg?v=202612008`) y se añadieron `og:url`, `og:site_name` y `og:image:type`.
   - **Auto-actualización anti-caché en WhatsApp WebView:** Se agregó `APP_BUILD_VERSION` y la función `syncRemoteVersionAndConfig()` que valida `version.json` y `site-config.json` con `cache: 'no-store'`, forzando recarga limpia si el navegador interno de WhatsApp muestra una versión en caché obsoleta.
