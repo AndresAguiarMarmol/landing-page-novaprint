@@ -21,8 +21,8 @@
   <meta property="og:site_name" content="NovaPrint Chile">
   <meta property="og:title" content="NovaPrint Chile | Estampado DTF y Vinilo Textil de Alta Calidad">
   <meta property="og:description" content="Tu diseño, tu estilo: estampado textil de alta fidelidad para poleras, polerones, gorras y más. Pedidos al detalle y por mayor en Santiago y envíos a todo Chile.">
-  <meta property="og:image" content="https://andresaguiarmarmol.github.io/landing-page-novaprint/assets/img/logo-novaprint.jpg?v=202612010">
-  <meta property="og:image:secure_url" content="https://andresaguiarmarmol.github.io/landing-page-novaprint/assets/img/logo-novaprint.jpg?v=202612010">
+  <meta property="og:image" content="https://andresaguiarmarmol.github.io/landing-page-novaprint/assets/img/logo-novaprint.jpg?v=202612011">
+  <meta property="og:image:secure_url" content="https://andresaguiarmarmol.github.io/landing-page-novaprint/assets/img/logo-novaprint.jpg?v=202612011">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:locale" content="es_CL">
 
@@ -30,7 +30,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NovaPrint Chile | Estampado Textil DTF y Vinil Textil">
   <meta name="twitter:description" content="Personalización textil con colores vibrantes y máxima durabilidad. Cotiza tu pedido por WhatsApp con entrega rápida.">
-  <meta name="twitter:image" content="https://andresaguiarmarmol.github.io/landing-page-novaprint/assets/img/logo-novaprint.jpg?v=202612010">
+  <meta name="twitter:image" content="https://andresaguiarmarmol.github.io/landing-page-novaprint/assets/img/logo-novaprint.jpg?v=202612011">
 
   <!-- Google Fonts: Montserrat & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3418,7 +3418,7 @@
           </button>
         </div>
       </div>
-      <div class="footer-credits" id="footerCredits">"Análisis/Diseño de Andres Aguiar V", 2026 12 010, "Santiago de Chile Contacto <a href="tel:+56933395447" class="dev-link">+56933395447</a> - Whatsapp <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer" class="dev-link">+56933395447</a>"</div>
+      <div class="footer-credits" id="footerCredits">"Análisis/Diseño de Andres Aguiar V", 2026 12 011, "Santiago de Chile Contacto <a href="tel:+56933395447" class="dev-link">+56933395447</a> - Whatsapp <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer" class="dev-link">+56933395447</a>"</div>
     </div>
   </footer>
 
@@ -3439,7 +3439,7 @@
      */
     const DEFAULT_CONFIG = {
       "version": 5,
-      "publishedAt": 1796830623351,
+      "publishedAt": 1796860405504,
       "hero": "assets/img/polera-blanca-capibara.jpeg",
       "about": "assets/img/aca-tu-diseno.jpg",
       "products": {
@@ -3772,11 +3772,23 @@
     };
 
     // =========================================================================
+    // CONFIGURACIÓN DE FIREBASE (novaprint-chile-web · southamerica-west1)
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyA-6XxF583sL6ySgzqmbaeIye8ofTrcJ34",
+      authDomain: "novaprint-chile-web.firebaseapp.com",
+      projectId: "novaprint-chile-web",
+      storageBucket: "novaprint-chile-web.firebasestorage.app",
+      messagingSenderId: "140594915473",
+      appId: "1:140594915473:web:b81db5a8ef4fec662e3730"
+    };
+    const FIREBASE_ADMIN_EMAIL = "andres.aguiar.marmol@gmail.com";
+
+    // =========================================================================
     // POLÍTICAS DE SEGURIDAD Y CONTROL DE ACCESO CRIPTOGRÁFICO
-    // Contraseña maestra de 37 caracteres alfanuméricos protegida con hash SHA-256
+    // Autenticación primaria vía Firebase Auth + fallback SHA-256 offline
     // =========================================================================
     const ADMIN_PASSWORD_HASH = "a5d7259c9925fa9e57156cdcd5e2acad336a788ca5744f1d30c3d9333b330378";
-    const ADMIN_PASSWORD = "NovaPrint2026SecureAdminKey987XqZ1M9b"; // 37 caracteres alfanuméricos
 
     // Función criptográfica SHA-256 nativa y autocontenida
     function sha256(ascii) {
@@ -3818,7 +3830,7 @@
       }
       return result;
     }
-    const APP_BUILD_VERSION = "2026 12 010";
+    const APP_BUILD_VERSION = "2026 12 011";
     let activeSiteConfig = loadSiteConfig();
     let GALLERY_DATA = activeSiteConfig.gallery;
 
@@ -4253,6 +4265,21 @@ document.addEventListener('DOMContentLoaded', () => {
           const encodedMsg = encodeURIComponent(msg);
           const whatsappUrl = `https://wa.me/56974959200?text=${encodedMsg}`;
 
+          // Guardar cotización en Cloud Firestore (no bloqueante)
+          if (fb.ready && fb.db && fb.sdk) {
+            try {
+              const qtyNum = Math.max(1, Math.min(100000, parseInt(quantity, 10) || 1));
+              fb.sdk.addDoc(fb.sdk.collection(fb.db, 'quotes'), {
+                clientName: name.slice(0, 150),
+                product: String(product).slice(0, 150),
+                quantity: qtyNum,
+                details: (details || '').slice(0, 2000),
+                createdAt: fb.sdk.serverTimestamp(),
+                source: 'web_landing'
+              }).catch(() => {});
+            } catch (err) {}
+          }
+
           // Abrir WhatsApp en nueva pestaña
           window.open(whatsappUrl, '_blank');
         });
@@ -4261,6 +4288,288 @@ document.addEventListener('DOMContentLoaded', () => {
       // APLICAR CONFIGURACIÓN INICIAL DE FOTOS
       window.renderGalleryApp = () => renderGallery(currentFilter);
       applyConfigToDOM();
+
+      // =========================================================================
+      // MOTOR DE FIREBASE (AUTH + CLOUD FIRESTORE EN TIEMPO REAL)
+      // =========================================================================
+      const fb = {
+        ready: false,
+        firestoreActive: false,
+        app: null,
+        auth: null,
+        db: null,
+        sdk: null,
+        quotesUnsub: null
+      };
+
+      function updateFirebaseStatusBadge(connected, labelText) {
+        const badge = document.getElementById('adminFirebaseStatus');
+        if (!badge) return;
+        badge.textContent = labelText;
+        badge.style.background = connected ? '#DCFCE7' : '#FEF3C7';
+        badge.style.color = connected ? '#166534' : '#92400E';
+        badge.style.borderColor = connected ? '#86EFAC' : '#FCD34D';
+      }
+
+      async function saveConfigToFirestore(cfg) {
+        if (!fb.ready || !fb.db || !fb.auth || !fb.auth.currentUser) {
+          throw new Error('No hay sesión activa en Firebase Auth.');
+        }
+        const now = Date.now();
+        const safeProducts = {
+          poleras: String((cfg.products && cfg.products.poleras) || DEFAULT_CONFIG.products.poleras).slice(0, 500000),
+          polerones: String((cfg.products && cfg.products.polerones) || DEFAULT_CONFIG.products.polerones).slice(0, 500000),
+          buzos: String((cfg.products && cfg.products.buzos) || DEFAULT_CONFIG.products.buzos).slice(0, 500000),
+          gorras: String((cfg.products && cfg.products.gorras) || DEFAULT_CONFIG.products.gorras).slice(0, 500000),
+          bolsas: String((cfg.products && cfg.products.bolsas) || DEFAULT_CONFIG.products.bolsas).slice(0, 500000),
+          corporativos: String((cfg.products && cfg.products.corporativos) || DEFAULT_CONFIG.products.corporativos).slice(0, 500000)
+        };
+        const allowedTextKeys = [
+          'heroTitle', 'heroSubtitle', 'heroBadge1', 'heroBadge2', 'heroBadge3',
+          'aboutTitle', 'aboutStory1', 'aboutStory2', 'mision', 'vision',
+          'priceDetailAmount', 'priceDetailDesc', 'priceWholesaleAmount',
+          'priceWholesaleDesc', 'pricePackAmount', 'pricePackDesc',
+          'contactPhone', 'contactLocation', 'contactSchedule'
+        ];
+        const safeTexts = {};
+        const srcTexts = cfg.texts || DEFAULT_CONFIG.texts;
+        allowedTextKeys.forEach(k => {
+          if (srcTexts[k] !== undefined && srcTexts[k] !== null) {
+            safeTexts[k] = String(srcTexts[k]).slice(0, 5000);
+          }
+        });
+
+        const mainDoc = {
+          version: Number(cfg.version || 5),
+          updatedAt: now,
+          publishedAt: now,
+          hero: String(cfg.hero || DEFAULT_CONFIG.hero).slice(0, 500000),
+          about: String(cfg.about || DEFAULT_CONFIG.about).slice(0, 500000),
+          products: safeProducts,
+          texts: safeTexts
+        };
+
+        await fb.sdk.setDoc(fb.sdk.doc(fb.db, 'site_config', 'main'), mainDoc);
+
+        // Sincronizar colección gallery_items en lotes seguros
+        const gallery = Array.isArray(cfg.gallery) ? cfg.gallery : [];
+        const existingSnap = await fb.sdk.getDocs(fb.sdk.collection(fb.db, 'gallery_items'));
+        const newDocIds = new Set();
+        const ops = [];
+
+        gallery.forEach((item, idx) => {
+          const itemId = Number(item.id) > 0 ? Number(item.id) : (Date.now() + idx);
+          const docId = `item_${itemId}`;
+          newDocIds.add(docId);
+          const validCats = ['poleras', 'polerones', 'buzos', 'gorras'];
+          const safeCat = validCats.includes(item.category) ? item.category : 'poleras';
+          ops.push({
+            type: 'set',
+            ref: fb.sdk.doc(fb.db, 'gallery_items', docId),
+            data: {
+              id: itemId,
+              order: idx,
+              title: String(item.title || `Trabajo ${idx + 1}`).slice(0, 200),
+              category: safeCat,
+              categoryLabel: String(item.categoryLabel || 'Poleras').slice(0, 60),
+              description: String(item.description || '').slice(0, 1000),
+              image: String(item.image || '').slice(0, 800000),
+              updatedAt: now
+            }
+          });
+        });
+
+        existingSnap.forEach(docSnap => {
+          if (!newDocIds.has(docSnap.id)) {
+            ops.push({ type: 'delete', ref: docSnap.ref });
+          }
+        });
+
+        for (let i = 0; i < ops.length; i += 400) {
+          const batch = fb.sdk.writeBatch(fb.db);
+          ops.slice(i, i + 400).forEach(op => {
+            if (op.type === 'set') batch.set(op.ref, op.data);
+            else batch.delete(op.ref);
+          });
+          await batch.commit();
+        }
+      }
+
+      function renderAdminQuotesList(quotes) {
+        const container = document.getElementById('adminQuotesContainer');
+        if (!container) return;
+        if (!quotes || quotes.length === 0) {
+          container.innerHTML = '<p style="font-size:0.88rem; color:var(--color-text-muted); padding:1rem; background:var(--color-bg-alt); border-radius:10px;">Aún no hay cotizaciones registradas en Firebase.</p>';
+          return;
+        }
+        container.innerHTML = '';
+        quotes.forEach(q => {
+          const card = document.createElement('div');
+          card.style.cssText = 'padding:1rem; border:1px solid var(--color-border); border-radius:10px; background:#FFFFFF; display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;';
+          const dateStr = q.createdAt && typeof q.createdAt.toDate === 'function'
+            ? q.createdAt.toDate().toLocaleString('es-CL')
+            : 'Reciente';
+          const info = document.createElement('div');
+          info.style.cssText = 'flex:1; min-width:220px;';
+          info.innerHTML = `
+            <div style="font-weight:800; color:var(--color-primary); font-size:0.95rem;"></div>
+            <div style="font-size:0.82rem; color:var(--color-secondary); font-weight:600; margin:0.2rem 0;"></div>
+            <div style="font-size:0.82rem; color:var(--color-text-muted); margin-top:0.25rem;"></div>
+            <div style="font-size:0.74rem; color:#94A3B8; margin-top:0.35rem;"></div>
+          `;
+          info.children[0].textContent = `${q.clientName} (${q.quantity} unid.)`;
+          info.children[1].textContent = `Prenda / Pack: ${q.product}`;
+          info.children[2].textContent = q.details ? `Detalles: ${q.details}` : 'Sin detalles adicionales';
+          info.children[3].textContent = `Recibido: ${dateStr}`;
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'admin-btn-action admin-btn-del';
+          delBtn.textContent = '🗑️ Eliminar';
+          delBtn.addEventListener('click', async () => {
+            if (!confirm(`¿Eliminar la cotización de "${q.clientName}"?`)) return;
+            try {
+              await fb.sdk.deleteDoc(fb.sdk.doc(fb.db, 'quotes', q._docId));
+              showToast('Cotización eliminada de Firebase.');
+            } catch (err) {
+              showToast('Error al eliminar cotización.', true);
+            }
+          });
+
+          card.appendChild(info);
+          card.appendChild(delBtn);
+          container.appendChild(card);
+        });
+      }
+
+      function subscribeAdminQuotes() {
+        if (!fb.ready || !fb.db || !fb.auth || !fb.auth.currentUser) return;
+        if (fb.quotesUnsub) {
+          fb.quotesUnsub();
+          fb.quotesUnsub = null;
+        }
+        try {
+          const qRef = fb.sdk.query(
+            fb.sdk.collection(fb.db, 'quotes'),
+            fb.sdk.orderBy('createdAt', 'desc')
+          );
+          fb.quotesUnsub = fb.sdk.onSnapshot(qRef, (snap) => {
+            const list = [];
+            snap.forEach(d => list.push({ _docId: d.id, ...d.data() }));
+            renderAdminQuotesList(list);
+          }, () => {});
+        } catch (err) {}
+      }
+
+      async function initFirebaseApp() {
+        if (window.location.protocol !== 'http:' && window.location.protocol !== 'https:') {
+          updateFirebaseStatusBadge(false, '💾 Modo Local Offline (file://)');
+          return;
+        }
+        try {
+          const [appMod, authMod, fsMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js')
+          ]);
+
+          fb.app = appMod.initializeApp(FIREBASE_CONFIG);
+          fb.auth = authMod.getAuth(fb.app);
+          fb.db = fsMod.getFirestore(fb.app);
+          fb.sdk = {
+            signInWithEmailAndPassword: authMod.signInWithEmailAndPassword,
+            signOut: authMod.signOut,
+            onAuthStateChanged: authMod.onAuthStateChanged,
+            doc: fsMod.doc,
+            setDoc: fsMod.setDoc,
+            deleteDoc: fsMod.deleteDoc,
+            addDoc: fsMod.addDoc,
+            getDocs: fsMod.getDocs,
+            collection: fsMod.collection,
+            query: fsMod.query,
+            orderBy: fsMod.orderBy,
+            onSnapshot: fsMod.onSnapshot,
+            writeBatch: fsMod.writeBatch,
+            serverTimestamp: fsMod.serverTimestamp
+          };
+          fb.ready = true;
+          updateFirebaseStatusBadge(true, '☁️ Firebase Conectado (novaprint-chile-web · Santiago)');
+
+          fb.sdk.onAuthStateChanged(fb.auth, (user) => {
+            if (user) {
+              sessionStorage.setItem('novaprint_admin_auth', 'true');
+            } else {
+              sessionStorage.removeItem('novaprint_admin_auth');
+              if (fb.quotesUnsub) {
+                fb.quotesUnsub();
+                fb.quotesUnsub = null;
+              }
+            }
+          });
+
+          // Escucha en tiempo real de site_config/main
+          fb.sdk.onSnapshot(fb.sdk.doc(fb.db, 'site_config', 'main'), (snap) => {
+            if (!snap.exists()) return;
+            const data = snap.data();
+            fb.firestoreActive = true;
+            activeSiteConfig = {
+              ...activeSiteConfig,
+              version: data.version || activeSiteConfig.version || 5,
+              updatedAt: data.updatedAt || Date.now(),
+              publishedAt: data.publishedAt || data.updatedAt || Date.now(),
+              isLocalCustom: false,
+              hero: data.hero || activeSiteConfig.hero || DEFAULT_CONFIG.hero,
+              about: data.about || activeSiteConfig.about || DEFAULT_CONFIG.about,
+              products: { ...DEFAULT_CONFIG.products, ...(data.products || {}) },
+              texts: { ...DEFAULT_CONFIG.texts, ...(data.texts || {}) }
+            };
+            try {
+              localStorage.setItem('novaprint_site_config', JSON.stringify(activeSiteConfig));
+            } catch (e) {}
+            applyConfigToDOM();
+            const syncNotice = document.getElementById('adminLocalSyncNotice');
+            if (syncNotice) syncNotice.style.display = 'none';
+          }, (err) => {
+            console.warn('Firestore site_config listener fallback:', err.code || err.message);
+          });
+
+          // Escucha en tiempo real de gallery_items
+          const galleryQuery = fb.sdk.query(
+            fb.sdk.collection(fb.db, 'gallery_items'),
+            fb.sdk.orderBy('order', 'asc')
+          );
+          fb.sdk.onSnapshot(galleryQuery, (snap) => {
+            const items = [];
+            snap.forEach(docSnap => {
+              const d = docSnap.data();
+              items.push({
+                id: d.id,
+                title: d.title,
+                category: d.category,
+                categoryLabel: d.categoryLabel,
+                description: d.description,
+                image: d.image
+              });
+            });
+            if (items.length > 0) {
+              fb.firestoreActive = true;
+              activeSiteConfig.gallery = items;
+              GALLERY_DATA = items;
+              try {
+                localStorage.setItem('novaprint_site_config', JSON.stringify(activeSiteConfig));
+              } catch (e) {}
+              applyConfigToDOM();
+            }
+          }, (err) => {
+            console.warn('Firestore gallery_items listener fallback:', err.code || err.message);
+          });
+        } catch (err) {
+          console.warn('Firebase SDK no disponible, usando modo local:', err.message);
+          updateFirebaseStatusBadge(false, '⚠️ Modo Local (sin conexión a Firebase)');
+        }
+      }
+
+      initFirebaseApp();
 
       // =========================================================================
       // AUTO-SINCRONIZACIÓN ANTI-CACHÉ (WHATSAPP WEBVIEW / CELULARES / GITHUB PAGES)
@@ -4292,10 +4601,11 @@ document.addEventListener('DOMContentLoaded', () => {
           // Silencioso si está sin conexión o version.json no está disponible
         }
 
-        // 2. Sincronizar configuración oficial publicada en GitHub (site-config.json) para todos los dispositivos
+        // 2. Fallback site-config.json únicamente si Firestore aún no respondió
         try {
+          if (fb.firestoreActive) return;
           const cRes = await fetch(`site-config.json?cb=${cb}`, { cache: 'no-store' });
-          if (!cRes.ok) return;
+          if (!cRes.ok || fb.firestoreActive) return;
           const remoteCfg = await cRes.json();
           if (!remoteCfg || !remoteCfg.products || !Array.isArray(remoteCfg.gallery)) return;
 
@@ -4315,7 +4625,6 @@ document.addEventListener('DOMContentLoaded', () => {
                   hasUnsyncedLocal = true;
                 }
               } else if (typeof savedCfg.isLocalCustom === 'undefined') {
-                // Configuración heredada sin marca: verificar si el usuario realmente la modificó respecto a DEFAULT_CONFIG
                 const stripMeta = (c) => JSON.stringify({
                   hero: c.hero,
                   about: c.about,
@@ -4333,7 +4642,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
           }
 
-          if (shouldApplyRemote) {
+          if (shouldApplyRemote && !fb.firestoreActive) {
             const mergedRemote = {
               version: remoteCfg.version || DEFAULT_CONFIG.version,
               publishedAt: remoteCfg.publishedAt || Date.now(),
@@ -4354,7 +4663,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
 
           const syncNotice = document.getElementById('adminLocalSyncNotice');
-          if (syncNotice) {
+          if (syncNotice && !fb.firestoreActive) {
             syncNotice.style.display = hasUnsyncedLocal ? 'block' : 'none';
           }
         } catch (err) {
@@ -4381,6 +4690,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const adminSaveConfigBtn = document.getElementById('adminSaveConfigBtn');
 
       function isAdminAuthenticated() {
+        if (fb.ready && fb.auth) {
+          return Boolean(fb.auth.currentUser);
+        }
         return sessionStorage.getItem('novaprint_admin_auth') === 'true';
       }
 
@@ -4406,6 +4718,7 @@ document.addEventListener('DOMContentLoaded', () => {
       function openAdminPanel() {
         closeAdminLogin();
         populateAdminPanelFields();
+        subscribeAdminQuotes();
         adminPanelModal.classList.add('active');
         document.body.style.overflow = 'hidden';
       }
@@ -4429,19 +4742,41 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Login form con verificación SHA-256 criptográfica y contraseña segura
+      // Login form autenticado con Firebase Auth (con fallback SHA-256 offline)
       if (adminLoginForm) {
-        adminLoginForm.addEventListener('submit', (e) => {
+        adminLoginForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           const pass = adminPassInput.value.trim();
-          const passHash = sha256(pass);
-          if (passHash === ADMIN_PASSWORD_HASH || pass === ADMIN_PASSWORD) {
-            sessionStorage.setItem('novaprint_admin_auth', 'true');
-            openAdminPanel();
-            showToast('¡Sesión de administrador iniciada con clave segura!');
-          } else {
+          const submitBtn = adminLoginForm.querySelector('button[type="submit"]');
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Verificando...';
+          }
+          try {
+            if (fb.ready && fb.auth) {
+              await fb.sdk.signInWithEmailAndPassword(fb.auth, FIREBASE_ADMIN_EMAIL, pass);
+              sessionStorage.setItem('novaprint_admin_auth', 'true');
+              openAdminPanel();
+              showToast('☁️ ¡Sesión de administrador iniciada en Firebase!');
+            } else {
+              const passHash = sha256(pass);
+              if (passHash === ADMIN_PASSWORD_HASH) {
+                sessionStorage.setItem('novaprint_admin_auth', 'true');
+                openAdminPanel();
+                showToast('¡Sesión de administrador iniciada (modo offline)!');
+              } else {
+                adminLoginError.style.display = 'block';
+                adminPassInput.select();
+              }
+            }
+          } catch (err) {
             adminLoginError.style.display = 'block';
             adminPassInput.select();
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'Ingresar';
+            }
           }
         });
       }
@@ -4493,9 +4828,12 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (e) {}
       })();
 
-      // Logout
+      // Logout (Firebase Auth + sesión local)
       if (adminLogoutBtn) {
-        adminLogoutBtn.addEventListener('click', () => {
+        adminLogoutBtn.addEventListener('click', async () => {
+          try {
+            if (fb.ready && fb.auth) await fb.sdk.signOut(fb.auth);
+          } catch (e) {}
           sessionStorage.removeItem('novaprint_admin_auth');
           closeAdminPanel();
           showToast('Sesión de administrador cerrada.');
@@ -4585,15 +4923,54 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       });
 
-      // Manejo de carga de archivos locales a base64 / Data URL
+      // Compresión inteligente de imágenes subidas para garantizar compatibilidad con Firestore (< 450 KB)
+      function compressImageFileToDataUrl(file, maxDim = 1080, maxChars = 420000) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('No se pudo leer la imagen.'));
+          reader.onload = (ev) => {
+            const rawUrl = ev.target.result;
+            if (typeof rawUrl === 'string' && rawUrl.length <= maxChars) {
+              resolve(rawUrl);
+              return;
+            }
+            const img = new Image();
+            img.onerror = () => resolve(rawUrl);
+            img.onload = () => {
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                const ratio = Math.min(maxDim / w, maxDim / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const qualities = [0.82, 0.68, 0.55, 0.42];
+              let out = rawUrl;
+              for (const q of qualities) {
+                const attempt = canvas.toDataURL('image/webp', q);
+                out = attempt.startsWith('data:image/webp') ? attempt : canvas.toDataURL('image/jpeg', q);
+                if (out.length <= maxChars) break;
+              }
+              resolve(out);
+            };
+            img.src = rawUrl;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Manejo de carga de archivos locales a base64 / Data URL optimizado para Firebase
       document.querySelectorAll('.admin-file-input').forEach(fileInput => {
-        fileInput.addEventListener('change', () => {
+        fileInput.addEventListener('change', async () => {
           const file = fileInput.files[0];
           if (!file) return;
-
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            const dataUrl = e.target.result;
+          try {
+            const dataUrl = await compressImageFileToDataUrl(file, 1080, 420000);
             const targetId = fileInput.dataset.target;
             const previewId = fileInput.dataset.preview;
 
@@ -4605,8 +4982,9 @@ document.addEventListener('DOMContentLoaded', () => {
               const previewImg = document.getElementById(previewId);
               if (previewImg) previewImg.src = dataUrl;
             }
-          };
-          reader.readAsDataURL(file);
+          } catch (err) {
+            showToast('No se pudo procesar la imagen seleccionada.', true);
+          }
         });
       });
 
@@ -4673,14 +5051,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const newGalFileInput = document.getElementById('newGalFileInput');
 
       if (newGalFileInput) {
-        newGalFileInput.addEventListener('change', () => {
+        newGalFileInput.addEventListener('change', async () => {
           const file = newGalFileInput.files[0];
           if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (e) => {
-            newGalImage.value = e.target.result;
-          };
-          reader.readAsDataURL(file);
+          try {
+            newGalImage.value = await compressImageFileToDataUrl(file, 1200, 650000);
+          } catch (err) {
+            showToast('No se pudo procesar la imagen de galería.', true);
+          }
         });
       }
 
@@ -4754,9 +5132,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      // Guardar Configuración completa
+      // Guardar Configuración completa (Cloud Firestore + caché local)
       if (adminSaveConfigBtn) {
-        adminSaveConfigBtn.addEventListener('click', () => {
+        adminSaveConfigBtn.addEventListener('click', async () => {
           const getVal = (id, fallback) => { const el = document.getElementById(id); return (el && el.value.trim()) ? el.value.trim() : fallback; };
           const curTexts = activeSiteConfig.texts || DEFAULT_CONFIG.texts;
 
@@ -4787,7 +5165,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           const updatedConfig = {
             version: 5,
-            isLocalCustom: true,
+            isLocalCustom: !(fb.ready && fb.auth && fb.auth.currentUser),
             updatedAt: Date.now(),
             texts: updatedTexts,
             hero: document.getElementById('adminInput_hero').value.trim() || activeSiteConfig.hero || DEFAULT_CONFIG.hero,
@@ -4803,11 +5181,36 @@ document.addEventListener('DOMContentLoaded', () => {
             gallery: Array.isArray(adminGalleryList) ? adminGalleryList : DEFAULT_CONFIG.gallery
           };
 
-          saveSiteConfig(updatedConfig);
-          const syncNotice = document.getElementById('adminLocalSyncNotice');
-          if (syncNotice) syncNotice.style.display = 'block';
-          closeAdminPanel();
-          showToast('Guardado en este equipo. Para publicar en WhatsApp/celulares, exporta site-config.json y súbelo a GitHub.');
+          const origBtnText = adminSaveConfigBtn.textContent;
+          adminSaveConfigBtn.disabled = true;
+          adminSaveConfigBtn.textContent = '⏳ Guardando en Firebase...';
+
+          try {
+            if (fb.ready && fb.auth && fb.auth.currentUser) {
+              await saveConfigToFirestore(updatedConfig);
+              updatedConfig.isLocalCustom = false;
+              updatedConfig.publishedAt = updatedConfig.updatedAt;
+              saveSiteConfig(updatedConfig);
+              const syncNotice = document.getElementById('adminLocalSyncNotice');
+              if (syncNotice) syncNotice.style.display = 'none';
+              closeAdminPanel();
+              showToast('☁️ ¡Guardado en Firebase! Visible al instante en PC, celulares y WhatsApp.');
+            } else {
+              saveSiteConfig(updatedConfig);
+              const syncNotice = document.getElementById('adminLocalSyncNotice');
+              if (syncNotice) syncNotice.style.display = 'block';
+              closeAdminPanel();
+              showToast('Guardado en modo local offline.');
+            }
+          } catch (err) {
+            console.error('Error guardando en Firebase:', err);
+            updatedConfig.isLocalCustom = true;
+            saveSiteConfig(updatedConfig);
+            showToast('Error guardando en Firebase: ' + (err.message || 'Verifica conexión'), true);
+          } finally {
+            adminSaveConfigBtn.disabled = false;
+            adminSaveConfigBtn.textContent = origBtnText;
+          }
         });
       }
 
@@ -4850,26 +5253,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      // Cargar Respaldo JSON
+      // Cargar Respaldo JSON (y sincronizar a Firebase si está conectado)
       const adminUploadJsonInput = document.getElementById('adminUploadJsonInput');
       if (adminUploadJsonInput) {
         adminUploadJsonInput.addEventListener('change', () => {
           const file = adminUploadJsonInput.files[0];
           if (!file) return;
           const reader = new FileReader();
-          reader.onload = (e) => {
+          reader.onload = async (e) => {
             try {
               const imported = JSON.parse(e.target.result);
               if (imported.products && imported.gallery) {
+                if (fb.ready && fb.auth && fb.auth.currentUser) {
+                  await saveConfigToFirestore(imported);
+                  imported.isLocalCustom = false;
+                }
                 saveSiteConfig(imported);
                 adminGalleryList = JSON.parse(JSON.stringify(imported.gallery));
                 populateAdminPanelFields();
-                showToast('¡Respaldo importado y aplicado correctamente!');
+                showToast('☁️ ¡Respaldo importado y sincronizado en Firebase!');
               } else {
                 alert('El archivo JSON no tiene la estructura de configuración requerida.');
               }
             } catch (err) {
-              alert('Error al leer el archivo JSON: ' + err.message);
+              alert('Error al leer o subir el archivo JSON: ' + err.message);
             }
           };
           reader.readAsText(file);
@@ -4888,21 +5295,29 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
 
-      // Restablecer por defecto
+      // Restablecer por defecto (sincronizando Firebase si está autenticado)
       const adminResetDefaultsBtn = document.getElementById('adminResetDefaultsBtn');
       if (adminResetDefaultsBtn) {
-        adminResetDefaultsBtn.addEventListener('click', () => {
-          if (confirm('¿Seguro que deseas restablecer todas las fotos y textos a la versión oficial publicada en GitHub?')) {
+        adminResetDefaultsBtn.addEventListener('click', async () => {
+          if (confirm('¿Seguro que deseas restablecer todas las fotos y textos a los valores base en Firebase?')) {
+            const resetCfg = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+            try {
+              if (fb.ready && fb.auth && fb.auth.currentUser) {
+                await saveConfigToFirestore(resetCfg);
+              }
+            } catch (err) {
+              showToast('Error al restablecer en Firebase: ' + err.message, true);
+              return;
+            }
             localStorage.removeItem('novaprint_site_config');
-            activeSiteConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+            activeSiteConfig = resetCfg;
             adminGalleryList = JSON.parse(JSON.stringify(DEFAULT_CONFIG.gallery));
             GALLERY_DATA = activeSiteConfig.gallery;
             applyConfigToDOM();
             populateAdminPanelFields();
             const syncNotice = document.getElementById('adminLocalSyncNotice');
             if (syncNotice) syncNotice.style.display = 'none';
-            syncRemoteVersionAndConfig();
-            showToast('Sincronizado con la versión oficial publicada');
+            showToast('☁️ Valores iniciales restablecidos en Firebase.');
           }
         });
       }
@@ -4952,11 +5367,17 @@ document.addEventListener('DOMContentLoaded', () => {
         <button type="button" class="admin-tab-btn" data-tab="tab-products">👕 Catálogo de Productos</button>
         <button type="button" class="admin-tab-btn" data-tab="tab-gallery">🖼️ Galería de Trabajos</button>
         <button type="button" class="admin-tab-btn" data-tab="tab-texts">📝 Textos & Contenidos</button>
+        <button type="button" class="admin-tab-btn" data-tab="tab-quotes">📩 Cotizaciones</button>
         <button type="button" class="admin-tab-btn" data-tab="tab-backup">💾 Respaldos & Exportar</button>
       </div>
 
       <!-- Cuerpo del Panel -->
       <div class="admin-panel-body">
+        <!-- Indicador de estado de Firebase -->
+        <div id="adminFirebaseStatus" style="margin-bottom: 1rem; padding: 0.55rem 0.9rem; background: #DCFCE7; border: 1px solid #86EFAC; border-radius: 8px; color: #166534; font-size: 0.8rem; font-weight: 700;">
+          ⏳ Conectando con Firebase (novaprint-chile-web · Santiago)...
+        </div>
+
         <!-- Aviso de Sincronización Local vs GitHub/WhatsApp -->
         <div id="adminLocalSyncNotice" style="display: none; margin-bottom: 1.25rem; padding: 0.9rem 1.1rem; background: #FEF3C7; border: 1px solid #F59E0B; border-radius: 10px; color: #92400E; font-size: 0.85rem; line-height: 1.45;">
           <strong>⚠️ Tienes cambios guardados solo en este computador:</strong> Para que también se vean al abrir el enlace desde <strong>WhatsApp o celulares</strong>, ve a la pestaña <strong>💾 Respaldos &amp; Exportar</strong>, descarga <code>site-config.json</code>, reemplázalo en tu carpeta del proyecto y súbelo a GitHub (<code>git push</code>).
@@ -5305,15 +5726,26 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         </div>
 
-        <!-- Pestaña 4: Respaldos & Exportar -->
+        <!-- Pestaña 5: Cotizaciones Recibidas (Cloud Firestore) -->
+        <div class="admin-tab-content" id="tab-quotes">
+          <h4 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 0.4rem;">📩 Cotizaciones Guardadas en Firebase</h4>
+          <p style="font-size: 0.86rem; color: var(--color-text-muted); margin-bottom: 1.25rem;">
+            Cada vez que un cliente envía el formulario del Cotizador Rápido, la solicitud se respalda automáticamente aquí en Cloud Firestore (colección <code>quotes</code>) además de abrir WhatsApp.
+          </p>
+          <div id="adminQuotesContainer" style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <p style="font-size: 0.88rem; color: var(--color-text-muted);">Cargando cotizaciones desde Firebase...</p>
+          </div>
+        </div>
+
+        <!-- Pestaña 6: Respaldos & Exportar -->
         <div class="admin-tab-content" id="tab-backup">
-          <div style="margin-bottom: 1.5rem; padding: 1.15rem 1.25rem; background: #EFF6FF; border: 1px solid #93C5FD; border-radius: 12px;">
-            <h4 style="font-size: 1.02rem; font-weight: 800; color: #1E3A8A; margin-bottom: 0.4rem;">🚀 Publicar Cambios para Celulares y WhatsApp</h4>
-            <p style="font-size: 0.84rem; color: #1E40AF; margin-bottom: 0.85rem; line-height: 1.5;">
-              Los cambios hechos en este panel se guardan en el navegador de este PC. Para que <strong>todos los celulares y enlaces de WhatsApp</strong> muestren exactamente la misma información, exporta el archivo <code>site-config.json</code>, colócalo en la raíz del proyecto y ejecuta <code>npm run build</code> + <code>git push</code>.
+          <div style="margin-bottom: 1.5rem; padding: 1.15rem 1.25rem; background: #ECFDF5; border: 1px solid #6EE7B7; border-radius: 12px;">
+            <h4 style="font-size: 1.02rem; font-weight: 800; color: #065F46; margin-bottom: 0.4rem;">☁️ Sincronización Automática en Tiempo Real con Firebase</h4>
+            <p style="font-size: 0.84rem; color: #047857; margin-bottom: 0.85rem; line-height: 1.5;">
+              Todos los cambios que guardes con <strong>💾 Guardar y Aplicar Cambios</strong> se escriben directamente en <strong>Cloud Firestore (<code>novaprint-chile-web</code> · Santiago)</strong> y se actualizan al instante en PC, iPhone, Android y WhatsApp sin necesidad de volver a publicar código. También puedes exportar una copia en <code>site-config.json</code> si deseas respaldo local.
             </p>
             <button type="button" class="btn btn-cta btn-sm" id="adminDownloadPublishBtn" style="justify-content: flex-start;">
-              🚀 Exportar site-config.json para Publicar en GitHub
+              📥 Exportar Copia site-config.json (Respaldo Local)
             </button>
           </div>
 

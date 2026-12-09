@@ -7,17 +7,17 @@ Registro de todo lo que debe preservarse entre sesiones de trabajo: arquitectura
 
 ## 1. Estructura de datos y persistencia
 
-### A. Persistencia y Configuración Dinámica de Fotos y Textos
-- **Archivo oficial publicado (`site-config.json`):** Almacena la configuración publicada en GitHub Pages (`hero`, `about`, `products`, `texts`, `gallery` y `publishedAt`) sincronizada automáticamente con `DEFAULT_CONFIG` en `index.html` por `scripts/compile.js`. Al abrir el sitio en línea (PC, celular o navegador interno de WhatsApp), `syncRemoteVersionAndConfig()` descarga `version.json` y `site-config.json` con `cache: 'no-store'` para garantizar que todos los dispositivos muestren exactamente la última versión publicada.
-- **Clave `localStorage` (`novaprint_site_config`):** Guarda la configuración integral personalizada por el usuario administrador en ese navegador (`isLocalCustom`, `updatedAt`) con prioridad sobre los valores por defecto (`DEFAULT_CONFIG`):
-  - `hero`, `about`: Fotografías principales personalizadas.
-  - `products`: Objeto con las 6 fotografías del catálogo (poleras, polerones, buzos, gorras, bolsas, corporativos).
-  - `gallery`: Arreglo de trabajos del portafolio con su título, categoría, descripción y foto (admite edición completa, eliminación e inserción).
-  - `texts`: Objeto con todos los textos editables: Misión, Visión, Historia párrafos 1 y 2, Título de Quiénes Somos, Titular y subtítulo del Hero, Badges de confianza, Precios y descripciones de los 3 planes, Teléfono, Ubicación y Horarios de atención.
-  - Al recargar la página (`F5`), `loadSiteConfig()` respeta íntegramente las personalizaciones del usuario sin sobreescribirlas con las fotos predeterminadas.
-- **Clave `sessionStorage` (`novaprint_admin_auth`):** Almacena el estado de autenticación de la sesión del administrador (`"true"` tras ingresar la contraseña maestra segura verificada con SHA-256).
+### A. Base de Datos en la Nube (Firebase Cloud Firestore) y Persistencia Local
+- **Proyecto Firebase dedicado:** `novaprint-chile-web` (*NovaPrint Chile Web*), Web App `novaprint-landing-web` (`1:140594915473:web:b81db5a8ef4fec662e3730`), Cloud Firestore Edición Standard `(default)` en región **`southamerica-west1` (Santiago, Chile)**.
+- **Colecciones en Cloud Firestore:**
+  - **`site_config/main`:** Documento único con `version`, `updatedAt`, `publishedAt`, `hero`, `about`, `products` (6 líneas del catálogo) y `texts` (19 campos editables). Lectura pública (`get`), escritura exclusiva para el administrador autenticado (`firestore.rules`).
+  - **`gallery_items/{itemId}`:** Documentos individuales ordenados por `order` (`id`, `order`, `title`, `category`, `categoryLabel`, `description`, `image`, `updatedAt`). Lectura pública, CRUD completo exclusivo del administrador. Evita el límite de 1 MiB por documento cuando se suben imágenes.
+  - **`quotes/{quoteId}`:** Solicitudes enviadas desde el Cotizador Rápido (`clientName`, `product`, `quantity`, `details`, `createdAt == request.time`, `source == 'web_landing'`). Creación pública estrictamente validada; lectura, actualización y eliminación 100% privadas solo para el administrador.
+- **Autenticación de Administrador (Firebase Auth):** Proveedor Email/Password habilitado en `firebase.json` con cuenta administradora `andres.aguiar.marmol@gmail.com` (UID `8fVgTC4SvibI61ls4sMl71GHO543`). El modal `🔒 Configuración` mantiene exactamente el mismo campo de contraseña única, autenticando internamente con `signInWithEmailAndPassword()` en Firebase Auth (sin almacenar la contraseña en texto plano en `index.html`).
+- **Sincronización en Tiempo Real (`onSnapshot`) + Respaldo Local:** Al abrir el sitio en línea (PC, iPhone, Android o WhatsApp WebView), `initFirebaseApp()` carga el SDK Modular v11 desde el CDN oficial de Google y escucha `site_config/main` y `gallery_items` en tiempo real. Cualquier cambio guardado en `🔒 Configuración` se refleja al instante en todos los dispositivos y se cachea en `localStorage` (`novaprint_site_config`). En modo `file://` u offline, la página conserva compatibilidad total mediante `DEFAULT_CONFIG`, `localStorage` y validación SHA-256 local.
+- **Archivo `site-config.json`:** Respaldo sincronizado con `DEFAULT_CONFIG` vía `scripts/compile.js` y utilizado por `scripts/seed_firestore.js` para migración/semilla inicial.
 - **Canal Principal de Conversión:** WhatsApp directo a `+56 9 7495 9200` (`https://wa.me/56974959200`).
-- **Cotizador Rápido:** Formulario dinámico que captura Nombre, Tipo de prenda o pack, Cantidad estimada y Detalles, generando un mensaje estructurado con codificación URI para WhatsApp.
+- **Cotizador Rápido:** Formulario dinámico que captura Nombre, Tipo de prenda o pack, Cantidad estimada y Detalles, guarda un respaldo automático en Firestore (`quotes`) y abre WhatsApp con el mensaje estructurado.
 
 ### B. Fuente de Datos de la Galería (`GALLERY_DATA`)
 La galería interactiva de fotos se alimenta del arreglo JavaScript estructurado ubicado en `activeSiteConfig.gallery` (o `DEFAULT_CONFIG.gallery` por defecto):
@@ -38,6 +38,12 @@ La galería interactiva de fotos se alimenta del arreglo JavaScript estructurado
 
 Decisiones tomadas para la Landing Page NovaPrint:
 
+- **Arquitectura de Datos en Firebase (Cloud Firestore + Firebase Auth):**
+  - **Proyecto dedicado `novaprint-chile-web` (`southamerica-west1`):** Toda la data viva del sitio (`site_config/main`, `gallery_items/*` y `quotes/*`) se almacena y administra en Cloud Firestore (Edición Standard, compatible con plan gratuito Spark) con listeners `onSnapshot` para actualización instantánea entre PC, móviles y WhatsApp.
+  - **Reglas de Seguridad (`firestore.rules`):** Autorizadas por especialista con bloqueo por UID (`8fVgTC4SvibI61ls4sMl71GHO543`), validación estricta de esquemas/tipos/tamaños, inmutabilidad de campos de auditoría en `quotes` y denegación total por defecto (`allow read, write: if false`).
+  - **Compresión Automática de Imágenes Subidas:** `compressImageFileToDataUrl()` redimensiona y optimiza en `<canvas>` las fotos subidas desde el panel para garantizar compatibilidad con el límite de documento de Firestore y carga rápida en móviles.
+  - **Gestión de Cotizaciones en Panel Admin:** Pestaña `📩 Cotizaciones` dentro de `🔒 Configuración` conectada en vivo a la colección `quotes` de Firestore para revisar y eliminar solicitudes recibidas.
+  - **Eliminación de Contraseña en Texto Plano:** Se retiró `ADMIN_PASSWORD` en texto plano de `index.html`; la autenticación en línea ocurre exclusivamente contra Firebase Auth (manteniendo el hash SHA-256 solo como respaldo offline `file://`).
 - **Sincronización Anti-Caché para WhatsApp / Móviles y Open Graph:**
   - **Metadatos Open Graph Absolutos:** `og:url`, `og:site_name`, `og:image`, `og:image:secure_url` y `twitter:image` utilizan URLs absolutas HTTPS hacia GitHub Pages con parámetro de compilación `?v=YYYYMMNNN` actualizado automáticamente por `scripts/compile.js` para forzar la actualización de la tarjeta de vista previa en WhatsApp.
   - **Detección Automática de Nueva Compilación (`APP_BUILD_VERSION` vs `version.json`):** Al abrir el enlace desde el navegador interno de WhatsApp (WebView) o móviles, `syncRemoteVersionAndConfig()` consulta `version.json` con `cache: 'no-store'`; si el WebView cargó un HTML antiguo en caché, ejecuta una recarga limpia con parámetro `?v=` (con protección anti-bucle vía `sessionStorage`).
@@ -83,6 +89,12 @@ Decisiones tomadas para la Landing Page NovaPrint:
 ---
 
 ## 3. Historial de cambios
+
+- **2026-12-09 (Migración Completa de Datos y Administración a Firebase Cloud Firestore + Auth - Compilación 2026 12 011):**
+  - **Nuevo proyecto Firebase:** Se creó el proyecto dedicado `novaprint-chile-web` (*NovaPrint Chile Web*), se registró la Web App `novaprint-landing-web`, se habilitó Firebase Authentication (Correo/Contraseña) con el usuario administrador `andres.aguiar.marmol@gmail.com` (UID `8fVgTC4SvibI61ls4sMl71GHO543`) y se aprovisionó Cloud Firestore `(default)` Edición Standard en **`southamerica-west1` (Santiago, Chile)**.
+  - **Reglas de seguridad y migración de datos:** Se generaron y desplegaron `firestore.rules` (vía `firestore-rules-author`), `firebase.json`, `.firebaserc` y `firestore.indexes.json`. Se migró toda la data actual (`site_config/main` y los 37 documentos de `gallery_items`) mediante `scripts/seed_firestore.js`, verificando lectura pública y bloqueo `403` en `quotes`.
+  - **Integración en tiempo real en `index.html`:** Se conectó el SDK Modular Web v11 de Firebase (`onSnapshot` en `site_config/main` y `gallery_items`, `setDoc`/`writeBatch` al guardar desde `🔒 Configuración`, compresión automática de imágenes subidas, registro automático de cotizaciones en `quotes` con nueva pestaña `📩 Cotizaciones` en el panel y autenticación real vía `signInWithEmailAndPassword` eliminando la clave en texto plano del HTML).
+  - **Validación y despliegue:** Se creó `tests/test_firebase_integration.js` incorporado a `npm test` (7/7 suites aprobadas), se compiló la versión `2026 12 011` y se subió a `origin/main`.
 
 - **2026-12-09 (Actualización de Configuración Publicada desde Respaldo del PC - Compilación 2026 12 010):**
   - Se integró `site-config (1).json` desde Descargas en `site-config.json` y `DEFAULT_CONFIG` de `index.html` (actualización de texto `heroBadge2` a `"Desde 1 unidad , sin límites"`).

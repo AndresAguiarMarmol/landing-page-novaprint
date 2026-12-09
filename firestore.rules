@@ -1,0 +1,276 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model — NovaPrint Chile (novaprint-chile-web)
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: site_config
+// Document ID: 'main' (singleton document; all other doc IDs denied)
+// Access: Public get on 'main' only (list denied); Admin create/update; delete denied.
+// Fields:
+//   - version: number (required, 1..1000) - configuration schema/migration version
+//   - updatedAt: number (required, > 0) - epoch ms of last update
+//   - publishedAt: number (optional, > 0) - epoch ms of publication
+//   - hero: string (required, 1..500000 chars) - relative path, URL, or base64 data URL
+//   - about: string (required, 1..500000 chars) - relative path, URL, or base64 data URL
+//   - products: map (required, exact 6 keys) - catalog product images:
+//       poleras, polerones, buzos, gorras, bolsas, corporativos (each string, 1..500000 chars)
+//   - texts: map (required, subset of 19 allowed keys) - editable storefront copy:
+//       heroTitle, heroSubtitle, heroBadge1, heroBadge2, heroBadge3,
+//       aboutTitle, aboutStory1, aboutStory2, mision, vision,
+//       priceDetailAmount, priceDetailDesc, priceWholesaleAmount,
+//       priceWholesaleDesc, pricePackAmount, pricePackDesc,
+//       contactPhone, contactLocation, contactSchedule
+//       (every present key: string, 0..5000 chars)
+//
+// Collection: gallery_items
+// Document ID: auto or item identifier
+// Access: Public read (get + list); Admin create/update/delete.
+// Fields:
+//   - id: number (required, > 0) - numeric item identifier
+//   - order: number (required, 0..10000) - display sort order
+//   - title: string (required, 1..200 chars) - artwork title
+//   - category: string (required, enum: 'poleras' | 'polerones' | 'buzos' | 'gorras')
+//   - categoryLabel: string (required, 1..60 chars) - display label for category
+//   - description: string (required, 0..1000 chars) - item description
+//   - image: string (required, 1..800000 chars) - relative path, URL, or base64 data URL
+//   - updatedAt: number (required, > 0) - epoch ms of last update
+//
+// Collection: quotes
+// Document ID: auto-generated
+// Access: Public create (strictly validated); Admin-only read/update/delete (private PII).
+// Fields:
+//   - clientName: string (required, 1..150 chars) - customer name
+//   - product: string (required, 1..150 chars) - requested garment or pack
+//   - quantity: number (required, 1..100000) - estimated quantity
+//   - details: string (required, 0..2000 chars) - quote notes/specifications
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//   - source: string (required, immutable, == 'web_landing')
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the caller is authenticated via Firebase Auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the authenticated user is the single authorized NovaPrint Admin
+    function isAdmin() {
+      return isAuthenticated() &&
+             request.auth.uid == '8fVgTC4SvibI61ls4sMl71GHO543';
+    }
+
+    // Validate that the incoming document contains all required fields
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the incoming document contains only allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Ensure immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Validate a string value within [minLen, maxLen]
+    function isStringInRange(val, minLen, maxLen) {
+      return val is string &&
+             val.size() >= minLen &&
+             val.size() <= maxLen;
+    }
+
+    // Validate an optional string key inside a map within [0, maxLen]
+    function isOptionalMapString(mapData, key, maxLen) {
+      return !(key in mapData) ||
+             (mapData[key] is string && mapData[key].size() <= maxLen);
+    }
+
+    // Validate a number value within [minVal, maxVal]
+    function isNumberInRange(val, minVal, maxVal) {
+      return val is number &&
+             val >= minVal &&
+             val <= maxVal;
+    }
+
+    // Validate a strictly positive number (> 0)
+    function isPositiveNumber(val) {
+      return val is number && val > 0;
+    }
+
+    // ===============================================================
+    // Domain Validators (Called in BOTH create and update rules)
+    // ===============================================================
+
+    // Validate the products map inside site_config/main
+    function isValidProductsMap(products) {
+      return products is map &&
+             products.keys().hasOnly([
+               'poleras', 'polerones', 'buzos', 'gorras', 'bolsas', 'corporativos'
+             ]) &&
+             products.keys().hasAll([
+               'poleras', 'polerones', 'buzos', 'gorras', 'bolsas', 'corporativos'
+             ]) &&
+             isStringInRange(products.poleras, 1, 500000) &&
+             isStringInRange(products.polerones, 1, 500000) &&
+             isStringInRange(products.buzos, 1, 500000) &&
+             isStringInRange(products.gorras, 1, 500000) &&
+             isStringInRange(products.bolsas, 1, 500000) &&
+             isStringInRange(products.corporativos, 1, 500000);
+    }
+
+    // Validate the texts map inside site_config/main
+    function isValidTextsMap(texts) {
+      return texts is map &&
+             texts.keys().hasOnly([
+               'heroTitle', 'heroSubtitle', 'heroBadge1', 'heroBadge2', 'heroBadge3',
+               'aboutTitle', 'aboutStory1', 'aboutStory2', 'mision', 'vision',
+               'priceDetailAmount', 'priceDetailDesc', 'priceWholesaleAmount',
+               'priceWholesaleDesc', 'pricePackAmount', 'pricePackDesc',
+               'contactPhone', 'contactLocation', 'contactSchedule'
+             ]) &&
+             isOptionalMapString(texts, 'heroTitle', 5000) &&
+             isOptionalMapString(texts, 'heroSubtitle', 5000) &&
+             isOptionalMapString(texts, 'heroBadge1', 5000) &&
+             isOptionalMapString(texts, 'heroBadge2', 5000) &&
+             isOptionalMapString(texts, 'heroBadge3', 5000) &&
+             isOptionalMapString(texts, 'aboutTitle', 5000) &&
+             isOptionalMapString(texts, 'aboutStory1', 5000) &&
+             isOptionalMapString(texts, 'aboutStory2', 5000) &&
+             isOptionalMapString(texts, 'mision', 5000) &&
+             isOptionalMapString(texts, 'vision', 5000) &&
+             isOptionalMapString(texts, 'priceDetailAmount', 5000) &&
+             isOptionalMapString(texts, 'priceDetailDesc', 5000) &&
+             isOptionalMapString(texts, 'priceWholesaleAmount', 5000) &&
+             isOptionalMapString(texts, 'priceWholesaleDesc', 5000) &&
+             isOptionalMapString(texts, 'pricePackAmount', 5000) &&
+             isOptionalMapString(texts, 'pricePackDesc', 5000) &&
+             isOptionalMapString(texts, 'contactPhone', 5000) &&
+             isOptionalMapString(texts, 'contactLocation', 5000) &&
+             isOptionalMapString(texts, 'contactSchedule', 5000);
+    }
+
+    // Validate site_config/main document schema
+    function isValidSiteConfig(data) {
+      return hasOnlyAllowedFields([
+               'version', 'updatedAt', 'publishedAt', 'hero', 'about', 'products', 'texts'
+             ]) &&
+             hasRequiredFields([
+               'version', 'updatedAt', 'hero', 'about', 'products', 'texts'
+             ]) &&
+             isNumberInRange(data.version, 1, 1000) &&
+             isPositiveNumber(data.updatedAt) &&
+             (!('publishedAt' in data) || isPositiveNumber(data.publishedAt)) &&
+             isStringInRange(data.hero, 1, 500000) &&
+             isStringInRange(data.about, 1, 500000) &&
+             isValidProductsMap(data.products) &&
+             isValidTextsMap(data.texts);
+    }
+
+    // Validate gallery_items/{itemId} document schema
+    function isValidGalleryItem(data) {
+      return hasOnlyAllowedFields([
+               'id', 'order', 'title', 'category', 'categoryLabel', 'description', 'image', 'updatedAt'
+             ]) &&
+             hasRequiredFields([
+               'id', 'order', 'title', 'category', 'categoryLabel', 'description', 'image', 'updatedAt'
+             ]) &&
+             isPositiveNumber(data.id) &&
+             isNumberInRange(data.order, 0, 10000) &&
+             isStringInRange(data.title, 1, 200) &&
+             data.category is string &&
+             data.category in ['poleras', 'polerones', 'buzos', 'gorras'] &&
+             isStringInRange(data.categoryLabel, 1, 60) &&
+             isStringInRange(data.description, 0, 1000) &&
+             isStringInRange(data.image, 1, 800000) &&
+             isPositiveNumber(data.updatedAt);
+    }
+
+    // Validate common fields of quotes/{quoteId}
+    function isValidQuoteCore(data) {
+      return hasOnlyAllowedFields([
+               'clientName', 'product', 'quantity', 'details', 'createdAt', 'source'
+             ]) &&
+             hasRequiredFields([
+               'clientName', 'product', 'quantity', 'details', 'createdAt', 'source'
+             ]) &&
+             isStringInRange(data.clientName, 1, 150) &&
+             isStringInRange(data.product, 1, 150) &&
+             isNumberInRange(data.quantity, 1, 100000) &&
+             isStringInRange(data.details, 0, 2000) &&
+             data.createdAt is timestamp &&
+             data.source is string &&
+             data.source == 'web_landing';
+    }
+
+    // Validate quotes/{quoteId} on public creation (server timestamp enforced)
+    function isValidQuoteCreate(data) {
+      return isValidQuoteCore(data) &&
+             data.createdAt == request.time;
+    }
+
+    // Validate quotes/{quoteId} on admin update (preserves immutable audit fields)
+    function isValidQuoteUpdate(data) {
+      return isValidQuoteCore(data) &&
+             areImmutableFieldsUnchanged(['createdAt', 'source']);
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Singleton storefront configuration (texts & photos)
+    match /site_config/{docId} {
+      // Public landing page reads only the singleton 'main' document; listing is denied
+      allow get: if docId == 'main';
+      allow list: if false;
+
+      // Only the authorized admin may create or update 'main' with a valid schema
+      allow create: if isAdmin() && docId == 'main' && isValidSiteConfig(request.resource.data);
+      allow update: if isAdmin() && docId == 'main' && isValidSiteConfig(request.resource.data);
+
+      // Prevent accidental or malicious deletion of site configuration
+      allow delete: if false;
+    }
+
+    // Public portfolio gallery items
+    match /gallery_items/{itemId} {
+      // Visitors may view individual items and list/filter/order the gallery
+      allow read: if true;
+
+      // Only the authorized admin may create, update, or delete gallery items
+      allow create: if isAdmin() && isValidGalleryItem(request.resource.data);
+      allow update: if isAdmin() && isValidGalleryItem(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Private customer quote inquiries submitted from the public landing form
+    match /quotes/{quoteId} {
+      // Strictly private customer data: only the authorized admin may read or delete
+      allow read: if isAdmin();
+      allow delete: if isAdmin();
+
+      // Admin updates must still satisfy full schema validation and field immutability
+      allow update: if isAdmin() && isValidQuoteUpdate(request.resource.data);
+
+      // Public quote submission allowed only with strict schema and server-time enforcement
+      allow create: if isValidQuoteCreate(request.resource.data);
+    }
+
+    // Default deny for any other collections or nested subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
