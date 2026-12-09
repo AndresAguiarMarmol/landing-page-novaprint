@@ -9,6 +9,7 @@ const fs = require('fs');
 const path = require('path');
 
 const versionFilePath = path.join(__dirname, '..', 'version.json');
+const siteConfigPath = path.join(__dirname, '..', 'site-config.json');
 const htmlFilePath = path.join(__dirname, '..', 'index.html');
 
 let versionData = {
@@ -52,6 +53,49 @@ fs.writeFileSync(versionFilePath, JSON.stringify(versionData, null, 2) + '\n', '
 
 // Leer index.html
 let html = fs.readFileSync(htmlFilePath, 'utf8');
+const compactVersion = formattedVersion.replace(/\s+/g, '');
+
+// 1. Actualizar APP_BUILD_VERSION en index.html (auto-actualización anti-caché en WhatsApp WebView)
+const buildVerRegex = /const APP_BUILD_VERSION = "[^"]*";/;
+if (buildVerRegex.test(html)) {
+  html = html.replace(buildVerRegex, `const APP_BUILD_VERSION = "${formattedVersion}";`);
+}
+
+// 2. Actualizar query string ?v=... en Open Graph / Twitter image para refrescar vista previa de WhatsApp
+html = html.replace(
+  /(property="og:image(?::secure_url)?"|name="twitter:image")(\s+content="https:\/\/andresaguiarmarmol\.github\.io\/landing-page-novaprint\/assets\/img\/logo-novaprint\.jpg)(?:\?v=[0-9]+)?(")/g,
+  `$1$2?v=${compactVersion}$3`
+);
+
+// 3. Sincronizar site-config.json con DEFAULT_CONFIG en index.html y actualizar publishedAt
+if (fs.existsSync(siteConfigPath)) {
+  try {
+    const siteCfg = JSON.parse(fs.readFileSync(siteConfigPath, 'utf8'));
+    siteCfg.version = siteCfg.version || 5;
+    siteCfg.publishedAt = now.getTime();
+    fs.writeFileSync(siteConfigPath, JSON.stringify(siteCfg, null, 2) + '\n', 'utf8');
+
+    const defaultCfgCopy = {
+      version: siteCfg.version,
+      publishedAt: siteCfg.publishedAt,
+      hero: siteCfg.hero,
+      about: siteCfg.about,
+      products: siteCfg.products,
+      texts: siteCfg.texts,
+      gallery: siteCfg.gallery
+    };
+    const indentedJson = JSON.stringify(defaultCfgCopy, null, 2)
+      .split('\n')
+      .map((line, idx) => (idx === 0 ? line : '    ' + line))
+      .join('\n');
+    const defConfigRegex = /const DEFAULT_CONFIG = \{[\s\S]*?\n    \};/;
+    if (defConfigRegex.test(html)) {
+      html = html.replace(defConfigRegex, `const DEFAULT_CONFIG = ${indentedJson};`);
+    }
+  } catch (e) {
+    console.warn('Advertencia: no se pudo sincronizar site-config.json:', e.message);
+  }
+}
 
 // Generar el bloque del footer
 const devCreditHtml = `<div class="footer-credits" id="footerCredits">"Análisis/Diseño de Andres Aguiar V", ${formattedVersion}, "Santiago de Chile Contacto <a href="tel:+56933395447" class="dev-link">+56933395447</a> - Whatsapp <a href="https://wa.me/56933395447" target="_blank" rel="noopener noreferrer" class="dev-link">+56933395447</a>"</div>`;

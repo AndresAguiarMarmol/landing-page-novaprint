@@ -8,13 +8,14 @@ Registro de todo lo que debe preservarse entre sesiones de trabajo: arquitectura
 ## 1. Estructura de datos y persistencia
 
 ### A. Persistencia y Configuración Dinámica de Fotos y Textos
-- **Clave `localStorage` (`novaprint_site_config`):** Guarda la configuración integral personalizada por el usuario administrador con prioridad absoluta sobre los valores por defecto (`DEFAULT_CONFIG`):
+- **Archivo oficial publicado (`site-config.json`):** Almacena la configuración publicada en GitHub Pages (`hero`, `about`, `products`, `texts`, `gallery` y `publishedAt`) sincronizada automáticamente con `DEFAULT_CONFIG` en `index.html` por `scripts/compile.js`. Al abrir el sitio en línea (PC, celular o navegador interno de WhatsApp), `syncRemoteVersionAndConfig()` descarga `version.json` y `site-config.json` con `cache: 'no-store'` para garantizar que todos los dispositivos muestren exactamente la última versión publicada.
+- **Clave `localStorage` (`novaprint_site_config`):** Guarda la configuración integral personalizada por el usuario administrador en ese navegador (`isLocalCustom`, `updatedAt`) con prioridad sobre los valores por defecto (`DEFAULT_CONFIG`):
   - `hero`, `about`: Fotografías principales personalizadas.
   - `products`: Objeto con las 6 fotografías del catálogo (poleras, polerones, buzos, gorras, bolsas, corporativos).
   - `gallery`: Arreglo de trabajos del portafolio con su título, categoría, descripción y foto (admite edición completa, eliminación e inserción).
   - `texts`: Objeto con todos los textos editables: Misión, Visión, Historia párrafos 1 y 2, Título de Quiénes Somos, Titular y subtítulo del Hero, Badges de confianza, Precios y descripciones de los 3 planes, Teléfono, Ubicación y Horarios de atención.
   - Al recargar la página (`F5`), `loadSiteConfig()` respeta íntegramente las personalizaciones del usuario sin sobreescribirlas con las fotos predeterminadas.
-- **Clave `sessionStorage` (`novaprint_admin_auth`):** Almacena el estado de autenticación de la sesión del administrador (`"true"` tras ingresar la clave `BenChrist2026`).
+- **Clave `sessionStorage` (`novaprint_admin_auth`):** Almacena el estado de autenticación de la sesión del administrador (`"true"` tras ingresar la contraseña maestra segura verificada con SHA-256).
 - **Canal Principal de Conversión:** WhatsApp directo a `+56 9 7495 9200` (`https://wa.me/56974959200`).
 - **Cotizador Rápido:** Formulario dinámico que captura Nombre, Tipo de prenda o pack, Cantidad estimada y Detalles, generando un mensaje estructurado con codificación URI para WhatsApp.
 
@@ -37,6 +38,10 @@ La galería interactiva de fotos se alimenta del arreglo JavaScript estructurado
 
 Decisiones tomadas para la Landing Page NovaPrint:
 
+- **Sincronización Anti-Caché para WhatsApp / Móviles y Open Graph:**
+  - **Metadatos Open Graph Absolutos:** `og:url`, `og:site_name`, `og:image`, `og:image:secure_url` y `twitter:image` utilizan URLs absolutas HTTPS hacia GitHub Pages con parámetro de compilación `?v=YYYYMMNNN` actualizado automáticamente por `scripts/compile.js` para forzar la actualización de la tarjeta de vista previa en WhatsApp.
+  - **Detección Automática de Nueva Compilación (`APP_BUILD_VERSION` vs `version.json`):** Al abrir el enlace desde el navegador interno de WhatsApp (WebView) o móviles, `syncRemoteVersionAndConfig()` consulta `version.json` con `cache: 'no-store'`; si el WebView cargó un HTML antiguo en caché, ejecuta una recarga limpia con parámetro `?v=` (con protección anti-bucle vía `sessionStorage`).
+  - **Publicación Global vía `site-config.json`:** El Panel de Administración incluye un aviso claro de sincronización local (`#adminLocalSyncNotice`) y el botón **"🚀 Exportar `site-config.json` para Publicar en GitHub"** (`#adminDownloadPublishBtn`) para que los cambios editados en el PC se publiquen a GitHub y se reflejen en WhatsApp y todos los celulares.
 - **Motivo Navideño Integrado e Intensificado (Temporada Fin de Año):**
   - **Fondo Navideño en Toda la Página:** Se implementó un fondo invernal festivo con micro-patrones y degradados radiales en `body`, `.hero-section` y `.section-alt` combinando reflejos esmeralda, rubí y oro cálido.
   - **Nieve Reforzada Multidimensional:** 42 copos y cristales navideños (`❄`, `❅`, `❆`, `✨`, `⭐`) cayendo en 3 capas de profundidad con sutil deriva horizontal y `pointer-events: none`.
@@ -78,6 +83,12 @@ Decisiones tomadas para la Landing Page NovaPrint:
 ---
 
 ## 3. Historial de cambios
+
+- **2026-12-09 (Sincronización PC vs WhatsApp / Móviles, Anti-Caché WebView y Open Graph - Compilación 2026 12 008):**
+  - **Corrección de metadatos Open Graph para WhatsApp:** Se actualizaron `og:image`, `og:image:secure_url` y `twitter:image` a URLs absolutas HTTPS (`https://andresaguiarmarmol.github.io/landing-page-novaprint/assets/img/logo-novaprint.jpg?v=202612008`) y se añadieron `og:url`, `og:site_name` y `og:image:type`.
+  - **Auto-actualización anti-caché en WhatsApp WebView:** Se agregó `APP_BUILD_VERSION` y la función `syncRemoteVersionAndConfig()` que valida `version.json` y `site-config.json` con `cache: 'no-store'`, forzando recarga limpia si el navegador interno de WhatsApp muestra una versión en caché obsoleta.
+  - **Configuración publicada centralizada (`site-config.json`) y flujo de publicación en Admin:** Se creó `site-config.json` sincronizado con `DEFAULT_CONFIG` vía `scripts/compile.js`, y se añadió en `🔒 Configuración` el aviso de cambios locales sin publicar y el botón `🚀 Exportar site-config.json para Publicar en GitHub`.
+  - **Validación:** Se creó `tests/test_whatsapp_sync.js` integrado en `npm test`, superando al 100% las 6 suites de pruebas en la compilación `2026 12 008`.
 
 - **2026-11-30 (Intensificación Navideña, Contraseña Segura 37 Caracteres y Políticas de Ofuscación - Compilación 2026 11 007):**
   - **Efectos navideños reforzados:** Se aplicó fondo festivo a toda la página con degradados y patrón invernal en `body`, `.hero-section` y `.section-alt`. Se incrementó la nieve a 42 copos y cristales multidimensionales con caída continua, se agrandaron los gorros de Santa (34px logo, 42px WhatsApp) y las luces de la guirnalda (14x22px con resplandor neón doble).

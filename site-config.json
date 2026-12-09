@@ -1,0 +1,373 @@
+{
+  "version": 5,
+  "hero": "assets/img/polera-blanca-capibara.jpeg",
+  "about": "assets/img/aca-tu-diseno.jpg",
+  "products": {
+    "poleras": "assets/img/Polera_001.webp",
+    "polerones": "https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=700&q=80",
+    "buzos": "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=700&q=80",
+    "gorras": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80",
+    "bolsas": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=80",
+    "corporativos": "assets/img/pack-familiar-navidad-blanco.jpeg"
+  },
+  "texts": {
+    "heroTitle": "Tu diseño, tu estilo: <span class=\"highlight\">estampado textil</span> de alta fidelidad",
+    "heroSubtitle": "Especialistas en <strong>estampado DTF de última generación y vinilo textil termotransferible</strong>. Personalizamos poleras, polerones, buzos, gorras y bolsas para empresas, eventos, colegios y particulares. ¡Desde 1 unidad hasta grandes volúmenes con despacho a todo Chile!",
+    "heroBadge1": "Colores vivos y duraderos",
+    "heroBadge2": "Desde 1 unidad sin límites",
+    "heroBadge3": "Envíos a todo Chile",
+    "aboutTitle": "Pasión y precisión en cada estampado textil",
+    "aboutStory1": "En <strong>NovaPrint Chile</strong> nacimos con una meta clara: que ninguna idea, logo o emprendimiento pierda fuerza al plasmarse en una prenda. Ubicados en Santiago, combinamos la calidez del trato personalizado con tecnología de punta en <strong>impresión DTF textil y vinilo textil de alta precisión</strong>.",
+    "aboutStory2": "Nos preocupamos minuciosamente de la resolución de cada archivo, la temperatura justa de planchado y la selección de telas de primera calidad. Ya sea que necesites una polera única para un regalo especial o cientos de uniformes para tu empresa, en NovaPrint cuidamos cada detalle con la misma dedicación.",
+    "mision": "Entregar prendas personalizadas con colores vibrantes y acabados duraderos, acompañando a cada cliente desde la conceptualización de su idea hasta la entrega puntual de su pedido.",
+    "vision": "Consolidarnos como el taller referente de estampado DTF y vinilo textil en Santiago de Chile, reconocidos por nuestra excelencia técnica, cumplimiento estricto de plazos y trato cercano.",
+    "priceDetailAmount": "$12.000",
+    "priceDetailDesc": "Ideal para regalos, pruebas, creadores o uso personal.",
+    "priceWholesaleAmount": "$10.000",
+    "priceWholesaleDesc": "Para empresas, colegios, eventos y agrupaciones.",
+    "pricePackAmount": "A Medida",
+    "pricePackDesc": "Combos armados de Poleras + Polerones / Gorras / Bolsas.",
+    "contactPhone": "+56 9 7495 9200",
+    "contactLocation": "Santiago de Chile (Retiro y Envíos a todo el país)",
+    "contactSchedule": "Lunes a Viernes: 09:00 - 18:30 hrs<br>Sábados: 10:00 - 14:00 hrs"
+  },
+  "gallery": [
+    {
+      "id": 101,
+      "title": "Polera Estampada DTF - Modelo 01",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_001.webp"
+    },
+    {
+      "id": 102,
+      "title": "Polera Estampada DTF - Modelo 02",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_002.webp"
+    },
+    {
+      "id": 103,
+      "title": "Polera Estampada DTF - Modelo 03",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_003.webp"
+    },
+    {
+      "id": 104,
+      "title": "Polera Estampada DTF - Modelo 04",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_004.webp"
+    },
+    {
+      "id": 105,
+      "title": "Polera Estampada DTF - Modelo 05",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_005.webp"
+    },
+    {
+      "id": 106,
+      "title": "Polera Estampada DTF - Modelo 06",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_006.webp"
+    },
+    {
+      "id": 107,
+      "title": "Polera Estampada DTF - Modelo 07",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_007.webp"
+    },
+    {
+      "id": 108,
+      "title": "Polera Estampada DTF - Modelo 08",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_008.webp"
+    },
+    {
+      "id": 109,
+      "title": "Polera Estampada DTF - Modelo 09",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_009.webp"
+    },
+    {
+      "id": 110,
+      "title": "Polera Estampada DTF - Modelo 10",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_010.webp"
+    },
+    {
+      "id": 111,
+      "title": "Polera Estampada DTF - Modelo 11",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_011.webp"
+    },
+    {
+      "id": 112,
+      "title": "Polera Estampada DTF - Modelo 12",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_012.webp"
+    },
+    {
+      "id": 113,
+      "title": "Polera Estampada DTF - Modelo 13",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_013.webp"
+    },
+    {
+      "id": 114,
+      "title": "Polera Estampada DTF - Modelo 14",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_014.webp"
+    },
+    {
+      "id": 115,
+      "title": "Polera Estampada DTF - Modelo 15",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_015.webp"
+    },
+    {
+      "id": 116,
+      "title": "Polera Estampada DTF - Modelo 16",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_016.webp"
+    },
+    {
+      "id": 117,
+      "title": "Polera Estampada DTF - Modelo 17",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_017.webp"
+    },
+    {
+      "id": 118,
+      "title": "Polera Estampada DTF - Modelo 18",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_024.webp"
+    },
+    {
+      "id": 119,
+      "title": "Polera Estampada DTF - Modelo 19",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_025.webp"
+    },
+    {
+      "id": 120,
+      "title": "Polera Estampada DTF - Modelo 20",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_026.webp"
+    },
+    {
+      "id": 121,
+      "title": "Polera Estampada DTF - Modelo 21",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_027.webp"
+    },
+    {
+      "id": 122,
+      "title": "Polera Estampada DTF - Modelo 22",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_028.webp"
+    },
+    {
+      "id": 123,
+      "title": "Polera Estampada DTF - Modelo 23",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_029.webp"
+    },
+    {
+      "id": 124,
+      "title": "Polera Estampada DTF - Modelo 24",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_030.webp"
+    },
+    {
+      "id": 125,
+      "title": "Polera Estampada DTF - Modelo 25",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_031.webp"
+    },
+    {
+      "id": 126,
+      "title": "Polera Estampada DTF - Modelo 26",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_032.webp"
+    },
+    {
+      "id": 127,
+      "title": "Polera Estampada DTF - Modelo 27",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_034.webp"
+    },
+    {
+      "id": 128,
+      "title": "Polera Estampada DTF - Modelo 28",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_035.webp"
+    },
+    {
+      "id": 129,
+      "title": "Polera Estampada DTF - Modelo 29",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_036.webp"
+    },
+    {
+      "id": 130,
+      "title": "Polera Estampada DTF - Modelo 30",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_037.webp"
+    },
+    {
+      "id": 131,
+      "title": "Polera Estampada DTF - Modelo 31",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_038.webp"
+    },
+    {
+      "id": 132,
+      "title": "Polera Estampada DTF - Modelo 32",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_039.webp"
+    },
+    {
+      "id": 133,
+      "title": "Polera Estampada DTF - Modelo 33",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_040.webp"
+    },
+    {
+      "id": 134,
+      "title": "Polera Estampada DTF - Modelo 34",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_043.webp"
+    },
+    {
+      "id": 135,
+      "title": "Polera Estampada DTF - Modelo 35",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_044.webp"
+    },
+    {
+      "id": 136,
+      "title": "Polera Estampada DTF - Modelo 36",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_046.webp"
+    },
+    {
+      "id": 137,
+      "title": "Polera Estampada DTF - Modelo 37",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_047.webp"
+    },
+    {
+      "id": 138,
+      "title": "Polera Estampada DTF - Modelo 38",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_048.webp"
+    },
+    {
+      "id": 139,
+      "title": "Polera Estampada DTF - Modelo 39",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_049.webp"
+    },
+    {
+      "id": 140,
+      "title": "Polera Estampada DTF - Modelo 40",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_050.webp"
+    },
+    {
+      "id": 141,
+      "title": "Polera Estampada DTF - Modelo 41",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Estampado DTF textil de alta fidelidad sobre algodón peinado premium",
+      "image": "assets/img/Polera_051.webp"
+    },
+    {
+      "id": 200,
+      "title": "Promo DTF Navideño 2x",
+      "category": "poleras",
+      "categoryLabel": "Poleras",
+      "description": "Afiche oficial de promoción navideña NovaPrint en técnica DTF",
+      "image": "assets/img/promo-navidad-dtf.jpeg"
+    }
+  ],
+  "publishedAt": 1796826193172
+}
