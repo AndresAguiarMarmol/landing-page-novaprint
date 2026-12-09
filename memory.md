@@ -84,6 +84,10 @@ Decisiones tomadas para la Landing Page NovaPrint:
 
 ## 3. Historial de cambios
 
+- **2026-12-09 (Actualización de Configuración Publicada desde Respaldo del PC - Compilación 2026 12 010):**
+  - Se integró `site-config (1).json` desde Descargas en `site-config.json` y `DEFAULT_CONFIG` de `index.html` (actualización de texto `heroBadge2` a `"Desde 1 unidad , sin límites"`).
+  - Se compiló la versión `2026 12 010` (`npm run build`), se validaron al 100% las 6 suites de pruebas (`npm test`) y se subió a `origin/main`.
+
 - **2026-12-09 (Publicación Oficial de Configuración del PC a GitHub / WhatsApp - Compilación 2026 12 009):**
   - **Integración de `site-config.json` exportado del PC:** Se incorporaron los cambios locales del administrador a la publicación oficial de GitHub Pages: precios actualizados (Polera al Detalle `$9000`, Poleras por Mayor `$8000` tanto en `site-config.json` como en los enlaces prellenados de WhatsApp y fallback HTML), textos actualizados y galería depurada de 42 a 37 modelos.
   - **Compilación y validación:** Se ejecutó `npm run build` (compilación `2026 12 009`), se verificaron al 100% las 6 suites de pruebas en `npm test` y se publicó en `origin/main` para sincronización inmediata en WhatsApp y dispositivos móviles.
