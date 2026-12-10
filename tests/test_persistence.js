@@ -1,5 +1,5 @@
 const fs = require('fs');
-const html = fs.readFileSync('index.html', 'utf8');
+const html = fs.existsSync('src/index.src.html') ? fs.readFileSync('src/index.src.html', 'utf8') : fs.readFileSync('index.html', 'utf8');
 
 // Mock localStorage
 const store = {};

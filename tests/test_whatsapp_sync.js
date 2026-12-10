@@ -1,6 +1,7 @@
 const fs = require('fs');
 
 const html = fs.readFileSync('index.html', 'utf8');
+const srcHtml = fs.existsSync('src/index.src.html') ? fs.readFileSync('src/index.src.html', 'utf8') : html;
 const versionData = JSON.parse(fs.readFileSync('version.json', 'utf8'));
 const siteConfig = JSON.parse(fs.readFileSync('site-config.json', 'utf8'));
 
@@ -24,10 +25,10 @@ requiredOgTags.forEach(tag => {
   }
 });
 
-// 2. Validar coincidencia entre APP_BUILD_VERSION y version.json
+// 2. Validar coincidencia entre APP_BUILD_VERSION y version.json (en código fuente y footer de producción)
 const expectedBuildConst = `const APP_BUILD_VERSION = "${versionData.formatted}";`;
-if (!html.includes(expectedBuildConst)) {
-  console.error(`FAILED: APP_BUILD_VERSION does not match version.json (${versionData.formatted})`);
+if (!srcHtml.includes(expectedBuildConst) || !html.includes(versionData.formatted)) {
+  console.error(`FAILED: Build version does not match version.json (${versionData.formatted})`);
   failed = true;
 }
 
@@ -37,13 +38,13 @@ if (!siteConfig.publishedAt || !siteConfig.products || !Array.isArray(siteConfig
   failed = true;
 }
 
-// 4. Validar lógica de auto-sincronización anti-caché
-if (!html.includes('async function syncRemoteVersionAndConfig()') || !html.includes("cache: 'no-store'")) {
+// 4. Validar lógica de auto-sincronización anti-caché en código fuente
+if (!srcHtml.includes('async function syncRemoteVersionAndConfig()') || !srcHtml.includes("cache: 'no-store'")) {
   console.error('FAILED: Anti-cache syncRemoteVersionAndConfig logic missing');
   failed = true;
 }
 
-if (!html.includes('version.json?cb=') || !html.includes('site-config.json?cb=')) {
+if (!srcHtml.includes('version.json?cb=') || !srcHtml.includes('site-config.json?cb=')) {
   console.error('FAILED: Cache-busting fetches for version.json or site-config.json missing');
   failed = true;
 }

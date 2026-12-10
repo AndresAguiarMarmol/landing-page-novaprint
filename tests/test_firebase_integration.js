@@ -36,9 +36,22 @@ if (!rules.includes("request.auth.uid == '8fVgTC4SvibI61ls4sMl71GHO543'") || !ru
   failed = true;
 }
 
-// 3. Verificar integración en index.html
+// 3. Verificar integración en fuente y elementos DOM en producción
 const html = fs.readFileSync('index.html', 'utf8');
-const requiredSnippets = [
+const srcHtml = fs.existsSync('src/index.src.html') ? fs.readFileSync('src/index.src.html', 'utf8') : html;
+
+const requiredDomSnippets = [
+  'id="adminFirebaseStatus"',
+  'id="tab-quotes"'
+];
+requiredDomSnippets.forEach(s => {
+  if (!html.includes(s)) {
+    console.error(`FAILED: production index.html missing DOM snippet: ${s}`);
+    failed = true;
+  }
+});
+
+const requiredSrcSnippets = [
   'projectId: "novaprint-chile-web"',
   'firebase-app.js',
   'firebase-auth.js',
@@ -47,20 +60,18 @@ const requiredSnippets = [
   "doc(fb.db, 'site_config', 'main')",
   "collection(fb.db, 'gallery_items')",
   "collection(fb.db, 'quotes')",
-  'async function saveConfigToFirestore',
-  'id="adminFirebaseStatus"',
-  'id="tab-quotes"'
+  'async function saveConfigToFirestore'
 ];
-requiredSnippets.forEach(s => {
-  if (!html.includes(s)) {
-    console.error(`FAILED: index.html missing Firebase integration snippet: ${s}`);
+requiredSrcSnippets.forEach(s => {
+  if (!srcHtml.includes(s)) {
+    console.error(`FAILED: source HTML missing Firebase integration snippet: ${s}`);
     failed = true;
   }
 });
 
-// 4. Verificar que la contraseña maestra en texto plano fue eliminada de index.html
-if (html.includes('NovaPrint2026SecureAdminKey987XqZ1M9b')) {
-  console.error('FAILED: Plaintext admin password should NOT be embedded in index.html');
+// 4. Verificar que la contraseña maestra en texto plano fue eliminada tanto de fuente como de producción
+if (html.includes('NovaPrint2026SecureAdminKey987XqZ1M9b') || srcHtml.includes('NovaPrint2026SecureAdminKey987XqZ1M9b')) {
+  console.error('FAILED: Plaintext admin password should NOT be embedded in HTML');
   failed = true;
 }
 

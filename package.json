@@ -16,5 +16,8 @@
     "landing-page"
   ],
   "author": "Andres Aguiar V",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "javascript-obfuscator": "^5.12.0"
+  }
 }

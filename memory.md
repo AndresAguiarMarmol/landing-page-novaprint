@@ -53,11 +53,9 @@ Decisiones tomadas para la Landing Page NovaPrint:
   - **Nieve Reforzada Multidimensional:** 42 copos y cristales navideños (`❄`, `❅`, `❆`, `✨`, `⭐`) cayendo en 3 capas de profundidad con sutil deriva horizontal y `pointer-events: none`.
   - **Figuras Navideñas Agrandadas:** Gorros de Santa Claus de gran tamaño en el logotipo (34px) y en el botón flotante de WhatsApp (42px). Guirnalda de luces agrandada (14x22px) con resplandor luminoso doble en rojo, dorado, verde y azul.
   - **Cintillo Superior & Badges:** Barra de anuncio superior festiva con borde dorado brillante, badge `🎄 Especial Navidad 2026` en Hero y saludo de fin de año en el footer.
-- **Políticas de Seguridad, Ofuscación y Anti-Tamper:**
-  - **Protección contra Inspección:** Bloqueo de menú contextual de clic derecho (`contextmenu`) en elementos no editables con notificación flotante.
-  - **Bloqueo de Herramientas de Desarrollo:** Desactivación de teclas de inspección y visualización de código: `F12`, `Ctrl + Shift + I`, `Ctrl + Shift + J`, `Ctrl + Shift + C`, `Ctrl + U` (View Source) y `Ctrl + S`.
-  - **Escudo en Consola:** Mensaje disuasivo oficial de advertencia de seguridad bloqueando intentos de inyección e ingeniería inversa.
-  - **Inmutabilidad:** Congelamiento de configuraciones base vía `Object.freeze()`.
+- **Políticas de Seguridad, Ofuscación Máxima y Anti-Tamper:**
+  - **Pipeline de Ofuscación Máxima (`scripts/obfuscate.js` + `scripts/compile.js`):** El código editable limpio reside localmente en `src/index.src.html` (excluido de Git en `.gitignore` para no exponerse en GitHub). Al ejecutar `npm run build`, se genera el `index.html` de producción con ofuscación AST máxima vía `javascript-obfuscator`: envoltura IIFE completa, identificadores hexadecimales (`_0x...`), `stringArray` cifrado en **RC4** con rotación/mezcla y wrappers encadenados, `controlFlowFlattening` (0.75), `deadCodeInjection` (0.2), `numbersToExpressions`, `splitStrings`, `transformObjectKeys`, `selfDefending` y `debugProtection` (intervalo 4s), además de minificación de CSS/HTML y eliminación total de comentarios.
+  - **Protección contra Inspección, Copia y Consola:** Bloqueo de clic derecho (`contextmenu`), `copy`/`cut`/`dragstart`, `user-select: none` y `-webkit-user-drag: none` en elementos no editables, bloqueo de atajos DevTools (`F12`, `Ctrl+Shift+I/J/C`, `Ctrl+U`, `Ctrl+S`), congelamiento con `Object.freeze()` y neutralización de métodos de `console` tras el banner disuasivo.
 - **Panel de Administración con Contraseña Segura y Hash SHA-256:**
   - **Contraseña Maestra:** `NovaPrint2026SecureAdminKey987XqZ1M9b` (37 caracteres alfanuméricos de alta entropía).
   - **Validación Criptográfica:** La verificación de acceso se realiza comparando el hash SHA-256 calculado (`a5d7259c9925fa9e57156cdcd5e2acad336a788ca5744f1d30c3d9333b330378`) mediante una función nativa SHA-256 autocontenida sin dependencias externas.
@@ -89,6 +87,12 @@ Decisiones tomadas para la Landing Page NovaPrint:
 ---
 
 ## 3. Historial de cambios
+
+- **2026-12-09 (Ofuscación de Nivel Máximo en Producción - Compilación 2026 12 012):**
+  - **Separación fuente local vs. producción ofuscada:** Se aisló el código fuente editable en `src/index.src.html` (ignorado por Git en `.gitignore` para no exponerse en GitHub) y se creó `scripts/obfuscate.js` integrado en `scripts/compile.js` usando `javascript-obfuscator`.
+  - **Ofuscación AST máxima en `index.html`:** Todo el `<script>` se envuelve en IIFE y se ofusca con cifrado RC4 de cadenas, rotación/mezcla, `controlFlowFlattening`, `deadCodeInjection`, `selfDefending`, `debugProtection`, `numbersToExpressions`, `splitStrings`, `transformObjectKeys` e identificadores hexadecimales, más minificación total de CSS y HTML y eliminación de todos los comentarios.
+  - **Endurecimiento adicional:** Se agregó `user-select: none`, bloqueo de `copy`/`cut`/`dragstart` fuera de campos de formulario, `-webkit-user-drag: none` en imágenes y neutralización de métodos de consola tras la advertencia de seguridad.
+  - **Auditoría y pruebas:** Se actualizó `tests/test_security_obfuscation.js` verificando 0 cadenas/identificadores sensibles en texto plano en `index.html` y ejecución real exitosa del script ofuscado hasta `DOMContentLoaded`. Las 7 suites de `npm test` aprobaron al 100% en la compilación `2026 12 012`.
 
 - **2026-12-09 (Migración Completa de Datos y Administración a Firebase Cloud Firestore + Auth - Compilación 2026 12 011):**
   - **Nuevo proyecto Firebase:** Se creó el proyecto dedicado `novaprint-chile-web` (*NovaPrint Chile Web*), se registró la Web App `novaprint-landing-web`, se habilitó Firebase Authentication (Correo/Contraseña) con el usuario administrador `andres.aguiar.marmol@gmail.com` (UID `8fVgTC4SvibI61ls4sMl71GHO543`) y se aprovisionó Cloud Firestore `(default)` Edición Standard en **`southamerica-west1` (Santiago, Chile)**.

@@ -7,9 +7,11 @@
 
 const fs = require('fs');
 const path = require('path');
+const { obfuscateHtml } = require('./obfuscate');
 
 const versionFilePath = path.join(__dirname, '..', 'version.json');
 const siteConfigPath = path.join(__dirname, '..', 'site-config.json');
+const srcHtmlFilePath = path.join(__dirname, '..', 'src', 'index.src.html');
 const htmlFilePath = path.join(__dirname, '..', 'index.html');
 
 let versionData = {
@@ -51,8 +53,9 @@ versionData.lastCompiled = now.toISOString();
 // Guardar version.json
 fs.writeFileSync(versionFilePath, JSON.stringify(versionData, null, 2) + '\n', 'utf8');
 
-// Leer index.html
-let html = fs.readFileSync(htmlFilePath, 'utf8');
+// Leer fuente editable (src/index.src.html si existe, o index.html)
+const hasSrcFile = fs.existsSync(srcHtmlFilePath);
+let html = fs.readFileSync(hasSrcFile ? srcHtmlFilePath : htmlFilePath, 'utf8');
 const compactVersion = formattedVersion.replace(/\s+/g, '');
 
 // 1. Actualizar APP_BUILD_VERSION en index.html (auto-actualización anti-caché en WhatsApp WebView)
@@ -116,7 +119,15 @@ if (creditRegex.test(html)) {
   }
 }
 
-fs.writeFileSync(htmlFilePath, html, 'utf8');
+// Guardar versión actualizada en fuente editable local (src/index.src.html)
+if (hasSrcFile) {
+  fs.writeFileSync(srcHtmlFilePath, html, 'utf8');
+}
 
-console.log(`[NovaPrint Compilación] Compilación ${formattedVersion} aplicada exitosamente en index.html.`);
+// Generar build de producción con ofuscación máxima en index.html
+const obfuscatedHtml = obfuscateHtml(html);
+fs.writeFileSync(htmlFilePath, obfuscatedHtml, 'utf8');
+
+console.log(`[NovaPrint Compilación] Compilación ${formattedVersion} aplicada y OFUSCADA (nivel máximo) exitosamente en index.html.`);
+console.log(`[NovaPrint Ofuscación] Fuente: ${(html.length / 1024).toFixed(1)} KB -> Producción ofuscada: ${(obfuscatedHtml.length / 1024).toFixed(1)} KB`);
 console.log(`Texto generado: "Análisis/Diseño de Andres Aguiar V", ${formattedVersion}, "Santiago de Chile Contacto +56933395447 - Whatsapp +56933395447"`);

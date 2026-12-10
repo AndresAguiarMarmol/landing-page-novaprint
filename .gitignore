@@ -13,3 +13,6 @@ yarn-error.log*
 
 # Dependencias (si se usan a futuro)
 node_modules/
+
+# Código fuente sin ofuscar (solo local, nunca expuesto en GitHub)
+src/
